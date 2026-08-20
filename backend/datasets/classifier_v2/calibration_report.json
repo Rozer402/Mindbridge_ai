@@ -1,0 +1,136 @@
+{
+  "stage": "5 -- Classifier Calibration & Threshold Optimization",
+  "dataset_split": {
+    "total": 930,
+    "train": 651,
+    "val": 139,
+    "test": 140
+  },
+  "temperature_calibration": {
+    "optimal_temperature": 0.7206,
+    "val_nll_before": 0.7771,
+    "val_nll_after": 0.7281,
+    "val_ece_before": 0.1705,
+    "val_ece_after": 0.1248,
+    "test_nll_before": 0.7394,
+    "test_nll_after": 0.7053,
+    "test_ece_before": 0.1261,
+    "test_ece_after": 0.0879
+  },
+  "threshold_optimization": {
+    "search_metadata": {
+      "iterations": 1,
+      "selected_thresholds": {
+        "anxiety": 1.0,
+        "depression": 1.0,
+        "stress": 1.0,
+        "sleep": 1.0,
+        "loneliness": 1.0,
+        "self_esteem": 1.0,
+        "grief": 1.0,
+        "anger": 1.0,
+        "relationships": 1.0,
+        "crisis": 1.0
+      },
+      "val_best_macro_f1": 0.8063
+    },
+    "selected_thresholds": {
+      "anxiety": 1.0,
+      "depression": 1.0,
+      "stress": 1.0,
+      "sleep": 1.0,
+      "loneliness": 1.0,
+      "self_esteem": 1.0,
+      "grief": 1.0,
+      "anger": 1.0,
+      "relationships": 1.0,
+      "crisis": 1.0
+    },
+    "val_macro_f1_before": 0.8063,
+    "val_macro_f1_after": 0.8063
+  },
+  "comparison_table": {
+    "Baseline": {
+      "accuracy": 0.8071,
+      "macro_f1": 0.8128,
+      "weighted_f1": 0.7994,
+      "depression_f1": 0.4167,
+      "crisis_recall": 1.0
+    },
+    "Temperature": {
+      "accuracy": 0.8071,
+      "macro_f1": 0.8128,
+      "weighted_f1": 0.7994,
+      "depression_f1": 0.4167,
+      "crisis_recall": 1.0
+    },
+    "Threshold": {
+      "accuracy": 0.8071,
+      "macro_f1": 0.8128,
+      "weighted_f1": 0.7994,
+      "depression_f1": 0.4167,
+      "crisis_recall": 1.0
+    }
+  },
+  "all_category_metrics_test": {
+    "anxiety": {
+      "Baseline_F1": 0.7333,
+      "Temperature_F1": 0.7333,
+      "Threshold_F1": 0.7333
+    },
+    "depression": {
+      "Baseline_F1": 0.4167,
+      "Temperature_F1": 0.4167,
+      "Threshold_F1": 0.4167
+    },
+    "stress": {
+      "Baseline_F1": 0.7742,
+      "Temperature_F1": 0.7742,
+      "Threshold_F1": 0.7742
+    },
+    "sleep": {
+      "Baseline_F1": 0.9032,
+      "Temperature_F1": 0.9032,
+      "Threshold_F1": 0.9032
+    },
+    "loneliness": {
+      "Baseline_F1": 0.8235,
+      "Temperature_F1": 0.8235,
+      "Threshold_F1": 0.8235
+    },
+    "self_esteem": {
+      "Baseline_F1": 0.7742,
+      "Temperature_F1": 0.7742,
+      "Threshold_F1": 0.7742
+    },
+    "grief": {
+      "Baseline_F1": 1.0,
+      "Temperature_F1": 1.0,
+      "Threshold_F1": 1.0
+    },
+    "anger": {
+      "Baseline_F1": 0.7742,
+      "Temperature_F1": 0.7742,
+      "Threshold_F1": 0.7742
+    },
+    "relationships": {
+      "Baseline_F1": 0.9286,
+      "Temperature_F1": 0.9286,
+      "Threshold_F1": 0.9286
+    },
+    "crisis": {
+      "Baseline_F1": 1.0,
+      "Temperature_F1": 1.0,
+      "Threshold_F1": 1.0
+    }
+  },
+  "error_analysis_test": {
+    "changed_predictions_count": 0,
+    "newly_corrected_count": 0,
+    "newly_incorrect_count": 0,
+    "newly_corrected_examples": [],
+    "newly_incorrect_examples": []
+  },
+  "final_decision": "CALIBRATION_NOT_BENEFICIAL",
+  "decision_reason": "Threshold tuning on validation did not meaningfully generalize on held-out test (Baseline Macro-F1: 81.28%, Threshold Macro-F1: 81.28%)"
+}
