@@ -1,0 +1,478 @@
+{
+  "stage": "4 -- Transformer Fine-Tuning Experiment",
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "architecture": "TransformerClassifier: MiniLM(trainable)->mean_pool->Dropout(0.1)->Linear(384,10)",
+  "compatibility_note": "The checkpoint is a full TransformerClassifier state dict (includes encoder + head). It is NOT directly loadable by the production MentalHealthClassifier (MLP-only). Do not swap into production without updating classifier_service.py.",
+  "dataset": {
+    "source": "D:\\Mindbridge_ai\\backend\\datasets\\classifier_v2\\classifier_dataset_depression_augmented.jsonl",
+    "total": 970,
+    "train": 664,
+    "val": 166,
+    "test": 140,
+    "test_is_fixed_original": true,
+    "test_seed": 42,
+    "test_source": "Original 930-example dataset, stratified 70/15/15 seed=42"
+  },
+  "hyperparameters": {
+    "learning_rate": 2e-05,
+    "batch_size": 16,
+    "max_epochs": 10,
+    "patience": 2,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_length": 256,
+    "dropout": 0.1,
+    "random_seed": 42,
+    "class_weighted_loss": true
+  },
+  "training": {
+    "best_epoch": 8,
+    "stopped_epoch": 10,
+    "val_best_macro_f1": 0.8002,
+    "epoch_log": [
+      {
+        "epoch": 1,
+        "loss": 2.2878,
+        "val_acc": 0.3554,
+        "val_macro_f1": 0.3382
+      },
+      {
+        "epoch": 2,
+        "loss": 2.0077,
+        "val_acc": 0.5843,
+        "val_macro_f1": 0.5812
+      },
+      {
+        "epoch": 3,
+        "loss": 1.5366,
+        "val_acc": 0.6867,
+        "val_macro_f1": 0.6977
+      },
+      {
+        "epoch": 4,
+        "loss": 1.1777,
+        "val_acc": 0.7289,
+        "val_macro_f1": 0.7477
+      },
+      {
+        "epoch": 5,
+        "loss": 0.9507,
+        "val_acc": 0.753,
+        "val_macro_f1": 0.7634
+      },
+      {
+        "epoch": 6,
+        "loss": 0.7746,
+        "val_acc": 0.759,
+        "val_macro_f1": 0.7787
+      },
+      {
+        "epoch": 7,
+        "loss": 0.6321,
+        "val_acc": 0.7831,
+        "val_macro_f1": 0.7993
+      },
+      {
+        "epoch": 8,
+        "loss": 0.5667,
+        "val_acc": 0.7831,
+        "val_macro_f1": 0.8002
+      },
+      {
+        "epoch": 9,
+        "loss": 0.5051,
+        "val_acc": 0.7831,
+        "val_macro_f1": 0.7993
+      },
+      {
+        "epoch": 10,
+        "loss": 0.4902,
+        "val_acc": 0.7771,
+        "val_macro_f1": 0.7944
+      }
+    ]
+  },
+  "test_metrics_HELD_OUT": {
+    "accuracy": 0.7429,
+    "macro_f1": 0.7378,
+    "weighted_f1": 0.7355,
+    "classification_report": {
+      "anxiety": {
+        "precision": 0.5333333333333333,
+        "recall": 0.5333333333333333,
+        "f1-score": 0.5333333333333333,
+        "support": 15.0
+      },
+      "depression": {
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.4,
+        "support": 15.0
+      },
+      "stress": {
+        "precision": 0.7857142857142857,
+        "recall": 0.7333333333333333,
+        "f1-score": 0.7586206896551724,
+        "support": 15.0
+      },
+      "sleep": {
+        "precision": 0.8235294117647058,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.875,
+        "support": 15.0
+      },
+      "loneliness": {
+        "precision": 0.6875,
+        "recall": 0.7333333333333333,
+        "f1-score": 0.7096774193548387,
+        "support": 15.0
+      },
+      "self_esteem": {
+        "precision": 0.6875,
+        "recall": 0.7333333333333333,
+        "f1-score": 0.7096774193548387,
+        "support": 15.0
+      },
+      "grief": {
+        "precision": 0.9333333333333333,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9333333333333333,
+        "support": 15.0
+      },
+      "anger": {
+        "precision": 0.8461538461538461,
+        "recall": 0.7333333333333333,
+        "f1-score": 0.7857142857142857,
+        "support": 15.0
+      },
+      "relationships": {
+        "precision": 0.875,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9032258064516129,
+        "support": 15.0
+      },
+      "crisis": {
+        "precision": 0.625,
+        "recall": 1.0,
+        "f1-score": 0.7692307692307693,
+        "support": 5.0
+      },
+      "accuracy": 0.7428571428571429,
+      "macro avg": {
+        "precision": 0.7297064210299504,
+        "recall": 0.76,
+        "f1-score": 0.7377813056428184,
+        "support": 140.0
+      },
+      "weighted avg": {
+        "precision": 0.7371854511035183,
+        "recall": 0.7428571428571429,
+        "f1-score": 0.7355349153865361,
+        "support": 140.0
+      }
+    }
+  },
+  "per_category": {
+    "anxiety": {
+      "precision": 0.5333,
+      "recall": 0.5333,
+      "f1": 0.5333,
+      "support": 15
+    },
+    "depression": {
+      "precision": 0.5,
+      "recall": 0.3333,
+      "f1": 0.4,
+      "support": 15
+    },
+    "stress": {
+      "precision": 0.7857,
+      "recall": 0.7333,
+      "f1": 0.7586,
+      "support": 15
+    },
+    "sleep": {
+      "precision": 0.8235,
+      "recall": 0.9333,
+      "f1": 0.875,
+      "support": 15
+    },
+    "loneliness": {
+      "precision": 0.6875,
+      "recall": 0.7333,
+      "f1": 0.7097,
+      "support": 15
+    },
+    "self_esteem": {
+      "precision": 0.6875,
+      "recall": 0.7333,
+      "f1": 0.7097,
+      "support": 15
+    },
+    "grief": {
+      "precision": 0.9333,
+      "recall": 0.9333,
+      "f1": 0.9333,
+      "support": 15
+    },
+    "anger": {
+      "precision": 0.8462,
+      "recall": 0.7333,
+      "f1": 0.7857,
+      "support": 15
+    },
+    "relationships": {
+      "precision": 0.875,
+      "recall": 0.9333,
+      "f1": 0.9032,
+      "support": 15
+    },
+    "crisis": {
+      "precision": 0.625,
+      "recall": 1.0,
+      "f1": 0.7692,
+      "support": 5
+    }
+  },
+  "crisis_metrics": {
+    "precision": 0.625,
+    "recall": 1.0,
+    "f1": 0.7692,
+    "support": 5,
+    "false_negatives": 0,
+    "safety_flag": false
+  },
+  "confusion_matrix": {
+    "anxiety": {
+      "anxiety": 8,
+      "depression": 2,
+      "stress": 1,
+      "sleep": 0,
+      "loneliness": 0,
+      "self_esteem": 2,
+      "grief": 1,
+      "anger": 0,
+      "relationships": 0,
+      "crisis": 1
+    },
+    "depression": {
+      "anxiety": 1,
+      "depression": 5,
+      "stress": 1,
+      "sleep": 2,
+      "loneliness": 4,
+      "self_esteem": 2,
+      "grief": 0,
+      "anger": 0,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "stress": {
+      "anxiety": 1,
+      "depression": 1,
+      "stress": 11,
+      "sleep": 1,
+      "loneliness": 0,
+      "self_esteem": 0,
+      "grief": 0,
+      "anger": 1,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "sleep": {
+      "anxiety": 1,
+      "depression": 0,
+      "stress": 0,
+      "sleep": 14,
+      "loneliness": 0,
+      "self_esteem": 0,
+      "grief": 0,
+      "anger": 0,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "loneliness": {
+      "anxiety": 0,
+      "depression": 1,
+      "stress": 0,
+      "sleep": 0,
+      "loneliness": 11,
+      "self_esteem": 0,
+      "grief": 0,
+      "anger": 0,
+      "relationships": 1,
+      "crisis": 2
+    },
+    "self_esteem": {
+      "anxiety": 1,
+      "depression": 1,
+      "stress": 0,
+      "sleep": 0,
+      "loneliness": 1,
+      "self_esteem": 11,
+      "grief": 0,
+      "anger": 1,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "grief": {
+      "anxiety": 0,
+      "depression": 0,
+      "stress": 0,
+      "sleep": 0,
+      "loneliness": 0,
+      "self_esteem": 0,
+      "grief": 14,
+      "anger": 0,
+      "relationships": 1,
+      "crisis": 0
+    },
+    "anger": {
+      "anxiety": 3,
+      "depression": 0,
+      "stress": 1,
+      "sleep": 0,
+      "loneliness": 0,
+      "self_esteem": 0,
+      "grief": 0,
+      "anger": 11,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "relationships": {
+      "anxiety": 0,
+      "depression": 0,
+      "stress": 0,
+      "sleep": 0,
+      "loneliness": 0,
+      "self_esteem": 1,
+      "grief": 0,
+      "anger": 0,
+      "relationships": 14,
+      "crisis": 0
+    },
+    "crisis": {
+      "anxiety": 0,
+      "depression": 0,
+      "stress": 0,
+      "sleep": 0,
+      "loneliness": 0,
+      "self_esteem": 0,
+      "grief": 0,
+      "anger": 0,
+      "relationships": 0,
+      "crisis": 5
+    }
+  },
+  "top_10_confusion_pairs": [
+    {
+      "true": "depression",
+      "predicted": "loneliness",
+      "count": 4
+    },
+    {
+      "true": "anger",
+      "predicted": "anxiety",
+      "count": 3
+    },
+    {
+      "true": "anxiety",
+      "predicted": "depression",
+      "count": 2
+    },
+    {
+      "true": "anxiety",
+      "predicted": "self_esteem",
+      "count": 2
+    },
+    {
+      "true": "depression",
+      "predicted": "sleep",
+      "count": 2
+    },
+    {
+      "true": "depression",
+      "predicted": "self_esteem",
+      "count": 2
+    },
+    {
+      "true": "loneliness",
+      "predicted": "crisis",
+      "count": 2
+    },
+    {
+      "true": "anxiety",
+      "predicted": "stress",
+      "count": 1
+    },
+    {
+      "true": "anxiety",
+      "predicted": "grief",
+      "count": 1
+    },
+    {
+      "true": "anxiety",
+      "predicted": "crisis",
+      "count": 1
+    }
+  ],
+  "regression_check": {
+    "loneliness": {
+      "baseline_b_f1": 0.8235,
+      "finetuned_f1": 0.7097,
+      "delta_pp": -11.38,
+      "regressed": true
+    },
+    "self_esteem": {
+      "baseline_b_f1": 0.7742,
+      "finetuned_f1": 0.7097,
+      "delta_pp": -6.45,
+      "regressed": true
+    },
+    "stress": {
+      "baseline_b_f1": 0.7742,
+      "finetuned_f1": 0.7586,
+      "delta_pp": -1.56,
+      "regressed": false
+    },
+    "anxiety": {
+      "baseline_b_f1": 0.7333,
+      "finetuned_f1": 0.5333,
+      "delta_pp": -20.0,
+      "regressed": true
+    },
+    "sleep": {
+      "baseline_b_f1": 0.9032,
+      "finetuned_f1": 0.875,
+      "delta_pp": -2.82,
+      "regressed": true
+    }
+  },
+  "any_regression": true,
+  "three_way_comparison": {
+    "baseline_B_frozen_930": {
+      "acc": 0.8071,
+      "mf1": 0.8128,
+      "wf1": 0.7994,
+      "dep_f1": 0.4167,
+      "crisis_f1": 1.0
+    },
+    "baseline_C_frozen_970": {
+      "acc": 0.7929,
+      "mf1": 0.7905,
+      "wf1": 0.7875,
+      "dep_f1": 0.5,
+      "crisis_f1": 0.8333
+    },
+    "finetuned_970": {
+      "acc": 0.7429,
+      "mf1": 0.7378,
+      "wf1": 0.7355,
+      "dep_f1": 0.4,
+      "crisis_f1": 0.7692
+    }
+  },
+  "decision": "FINE_TUNING_NOT_BENEFICIAL",
+  "leakage_verified": true,
+  "test_set_identity": "PASS"
+}

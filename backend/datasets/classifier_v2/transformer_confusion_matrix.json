@@ -1,0 +1,138 @@
+{
+  "categories": [
+    "anxiety",
+    "depression",
+    "stress",
+    "sleep",
+    "loneliness",
+    "self_esteem",
+    "grief",
+    "anger",
+    "relationships",
+    "crisis"
+  ],
+  "rows_are": "true_category",
+  "cols_are": "predicted_category",
+  "matrix": {
+    "anxiety": {
+      "anxiety": 8,
+      "depression": 2,
+      "stress": 1,
+      "sleep": 0,
+      "loneliness": 0,
+      "self_esteem": 2,
+      "grief": 1,
+      "anger": 0,
+      "relationships": 0,
+      "crisis": 1
+    },
+    "depression": {
+      "anxiety": 1,
+      "depression": 5,
+      "stress": 1,
+      "sleep": 2,
+      "loneliness": 4,
+      "self_esteem": 2,
+      "grief": 0,
+      "anger": 0,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "stress": {
+      "anxiety": 1,
+      "depression": 1,
+      "stress": 11,
+      "sleep": 1,
+      "loneliness": 0,
+      "self_esteem": 0,
+      "grief": 0,
+      "anger": 1,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "sleep": {
+      "anxiety": 1,
+      "depression": 0,
+      "stress": 0,
+      "sleep": 14,
+      "loneliness": 0,
+      "self_esteem": 0,
+      "grief": 0,
+      "anger": 0,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "loneliness": {
+      "anxiety": 0,
+      "depression": 1,
+      "stress": 0,
+      "sleep": 0,
+      "loneliness": 11,
+      "self_esteem": 0,
+      "grief": 0,
+      "anger": 0,
+      "relationships": 1,
+      "crisis": 2
+    },
+    "self_esteem": {
+      "anxiety": 1,
+      "depression": 1,
+      "stress": 0,
+      "sleep": 0,
+      "loneliness": 1,
+      "self_esteem": 11,
+      "grief": 0,
+      "anger": 1,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "grief": {
+      "anxiety": 0,
+      "depression": 0,
+      "stress": 0,
+      "sleep": 0,
+      "loneliness": 0,
+      "self_esteem": 0,
+      "grief": 14,
+      "anger": 0,
+      "relationships": 1,
+      "crisis": 0
+    },
+    "anger": {
+      "anxiety": 3,
+      "depression": 0,
+      "stress": 1,
+      "sleep": 0,
+      "loneliness": 0,
+      "self_esteem": 0,
+      "grief": 0,
+      "anger": 11,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "relationships": {
+      "anxiety": 0,
+      "depression": 0,
+      "stress": 0,
+      "sleep": 0,
+      "loneliness": 0,
+      "self_esteem": 1,
+      "grief": 0,
+      "anger": 0,
+      "relationships": 14,
+      "crisis": 0
+    },
+    "crisis": {
+      "anxiety": 0,
+      "depression": 0,
+      "stress": 0,
+      "sleep": 0,
+      "loneliness": 0,
+      "self_esteem": 0,
+      "grief": 0,
+      "anger": 0,
+      "relationships": 0,
+      "crisis": 5
+    }
+  }
+}
