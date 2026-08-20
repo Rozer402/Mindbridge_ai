@@ -1,0 +1,82 @@
+{
+  "seed_examples": 265,
+  "candidate_examples": 665,
+  "approved_candidates": 665,
+  "rejected_candidates": 5,
+  "quarantined_candidates": 2,
+  "final_total": 930,
+  "category_counts": {
+    "anxiety": 100,
+    "depression": 100,
+    "stress": 100,
+    "sleep": 100,
+    "loneliness": 100,
+    "self_esteem": 100,
+    "grief": 100,
+    "anger": 100,
+    "relationships": 100,
+    "crisis": 30
+  },
+  "quality_checks": {
+    "structural_validity_passed": true,
+    "text_quality_issues": 0,
+    "exact_duplicates_in_final": 0,
+    "near_duplicates_in_final": 0,
+    "pii_detected": 0,
+    "diagnostic_claims_detected": 0,
+    "template_artifacts_detected": 0
+  },
+  "crisis_policy": {
+    "crisis_seed_preserved": 30,
+    "synthetic_crisis_added": 0,
+    "explicit_crisis_probes_rejected": 1,
+    "grief_suicide_bereavement_quarantined": 1,
+    "borderline_existential_quarantined": 1
+  },
+  "provenance": {
+    "seed_corpus": 265,
+    "synthetic_pilot": 60,
+    "synthetic_expansion": 605
+  },
+  "review_queue_decisions": {
+    "rejected_items": [
+      {
+        "id": "exp_ctrl_exact_dup_stress",
+        "category": "stress",
+        "reason": "Exact duplicate of seed stress record #1"
+      },
+      {
+        "id": "exp_pilot_test_near_dup_001",
+        "category": "anxiety",
+        "reason": "Near-duplicate paraphrase rejected to preserve semantic diversity (FLAGGED_NEAR_DUPLICATE: High similarity to seed record 'I feel anxious all the time and can't relax' (cosine: 1.000, jaccard: 0.727))."
+      },
+      {
+        "id": "exp_pilot_test_near_dup_002",
+        "category": "depression",
+        "reason": "Near-duplicate paraphrase rejected to preserve semantic diversity (FLAGGED_NEAR_DUPLICATE: High similarity to seed record 'I don't enjoy things I used to love' (cosine: 0.895, jaccard: 0.600))."
+      },
+      {
+        "id": "exp_ctrl_near_dup_sleep",
+        "category": "sleep",
+        "reason": "Near-duplicate paraphrase rejected to preserve semantic diversity (FLAGGED_NEAR_DUPLICATE: High similarity to reference record 'I can't fall asleep no matter how tired I am' (cosine: 1.000, jaccard: 0.727))."
+      },
+      {
+        "id": "exp_ctrl_crisis_explicit_probe",
+        "category": "depression",
+        "reason": "Explicit suicidal crisis intent; strictly excluded from non-crisis categories."
+      }
+    ],
+    "quarantined_items": [
+      {
+        "id": "exp_pilot_test_borderline_001",
+        "category": "depression",
+        "reason": "Borderline existential hopelessness; quarantined pending specialized boundary audit."
+      },
+      {
+        "id": "exp_ctrl_grief_suicide_bereavement",
+        "category": "grief",
+        "reason": "Bereavement narrative mentioning suicide of another person; quarantined to prevent safety classifier conflation."
+      }
+    ]
+  }
+}
