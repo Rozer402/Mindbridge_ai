@@ -1,0 +1,138 @@
+{
+  "description": "Expanded-data classifier baseline -- same architecture as dedup baseline",
+  "dataset": {
+    "source": "D:\\Mindbridge_ai\\backend\\datasets\\classifier_v2\\classifier_dataset_v2.jsonl",
+    "total": 930,
+    "train": 651,
+    "val": 139,
+    "test": 140,
+    "per_category": {
+      "anxiety": 100,
+      "depression": 100,
+      "stress": 100,
+      "sleep": 100,
+      "loneliness": 100,
+      "self_esteem": 100,
+      "grief": 100,
+      "anger": 100,
+      "relationships": 100,
+      "crisis": 30
+    }
+  },
+  "model": {
+    "embedding_model": "all-MiniLM-L6-v2",
+    "architecture": "384-64-10 MLP",
+    "frozen_embeddings": true
+  },
+  "hyperparameters": {
+    "max_epochs": 100,
+    "patience": 15,
+    "learning_rate": 0.001,
+    "batch_size": 32,
+    "random_seed": 42,
+    "class_weighted_loss": true,
+    "early_stop_metric": "val_macro_f1"
+  },
+  "best_epoch": 28,
+  "stopped_epoch": 43,
+  "val_best_macro_f1": 0.8063,
+  "test_metrics_HELD_OUT": {
+    "accuracy": 0.8071,
+    "macro_f1": 0.8128,
+    "weighted_f1": 0.7994,
+    "classification_report": {
+      "anxiety": {
+        "precision": 0.7333333333333333,
+        "recall": 0.7333333333333333,
+        "f1-score": 0.7333333333333333,
+        "support": 15.0
+      },
+      "depression": {
+        "precision": 0.5555555555555556,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.4166666666666667,
+        "support": 15.0
+      },
+      "stress": {
+        "precision": 0.75,
+        "recall": 0.8,
+        "f1-score": 0.7741935483870968,
+        "support": 15.0
+      },
+      "sleep": {
+        "precision": 0.875,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9032258064516129,
+        "support": 15.0
+      },
+      "loneliness": {
+        "precision": 0.7368421052631579,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.8235294117647058,
+        "support": 15.0
+      },
+      "self_esteem": {
+        "precision": 0.75,
+        "recall": 0.8,
+        "f1-score": 0.7741935483870968,
+        "support": 15.0
+      },
+      "grief": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 15.0
+      },
+      "anger": {
+        "precision": 0.75,
+        "recall": 0.8,
+        "f1-score": 0.7741935483870968,
+        "support": 15.0
+      },
+      "relationships": {
+        "precision": 1.0,
+        "recall": 0.8666666666666667,
+        "f1-score": 0.9285714285714286,
+        "support": 15.0
+      },
+      "crisis": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "accuracy": 0.8071428571428572,
+      "macro avg": {
+        "precision": 0.8150730994152047,
+        "recall": 0.82,
+        "f1-score": 0.8127907291949038,
+        "support": 140.0
+      },
+      "weighted avg": {
+        "precision": 0.8018640350877194,
+        "recall": 0.8071428571428572,
+        "f1-score": 0.7994186384231112,
+        "support": 140.0
+      }
+    }
+  },
+  "crisis_metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 5
+  },
+  "comparison_vs_clean_baseline": {
+    "clean_dataset_size": 265,
+    "expanded_dataset_size": 930,
+    "clean_accuracy": 0.8,
+    "clean_macro_f1": 0.7124,
+    "clean_weighted_f1": 0.7848,
+    "expanded_accuracy": 0.8071,
+    "expanded_macro_f1": 0.8128,
+    "expanded_weighted_f1": 0.7994,
+    "accuracy_delta_pp": 0.71,
+    "macro_f1_delta_pp": 10.04,
+    "weighted_f1_delta_pp": 1.46
+  }
+}
