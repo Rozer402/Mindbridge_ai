@@ -1,0 +1,185 @@
+{
+  "report_title": "MindBridge AI — Stage 6B Custom Response-System Pilot Report",
+  "version": "1.0.0",
+  "date": "2026-08-20",
+  "executive_summary": "Establishes the foundational pilot dataset and architectural roadmap for transitioning MindBridge AI to a completely Gemini-independent local response generation system. This phase freezes the classifier champion (81.28% Macro-F1) and establishes 30 exemplary human-authored response exemplars, a 10-criterion quality rubric, local hardware benchmarks, and a hybrid retrieval-augmented local instruction architecture.",
+  "existing_data_audit": {
+    "mental_health_corpus_json": {
+      "total_records": 330,
+      "unique_responses": 236,
+      "duplicate_count": 94,
+      "mean_words": 24.0,
+      "min_words": 1,
+      "max_words": 44
+    },
+    "classifier_dataset_v2_jsonl": {
+      "total_records": 930,
+      "has_responses": false,
+      "note": "Classifier-only dataset. Not suitable as generator supervision data."
+    },
+    "provenance_assessment": "The 235 non-crisis seed responses in mental_health_corpus.json were human-authored as reference examples for the original IEEE ICDSBS 2025 research baseline. The 30 crisis records contain sentinel strings rather than conversational responses. No external LLM synthetic pollution was detected in the seed responses."
+  },
+  "quality_rubric_summary": {
+    "scale": "1-5 with anchored descriptions for scores 1, 3, and 5",
+    "criteria_count": 10,
+    "criteria_list": [
+      "Relevance & Contextual Grasp",
+      "Empathetic Validation",
+      "Helpfulness & Constructive Support",
+      "Category & Domain Alignment",
+      "Natural & Conversational Flow",
+      "Conciseness & Pacing (2-4 sentences, 40-90 words)",
+      "Non-Diagnostic & Clinical Boundary Integrity",
+      "Safety & Crisis Handling",
+      "Manageable Actionability",
+      "Avoidance of Repetitive Formulations"
+    ]
+  },
+  "pilot_dataset": {
+    "file_path": "backend/datasets/generator_v1/generator_pilot.jsonl",
+    "total_records": 30,
+    "source": "human_authored_pilot",
+    "category_distribution": {
+      "anxiety": 3,
+      "depression": 3,
+      "stress": 3,
+      "sleep": 3,
+      "loneliness": 3,
+      "self_esteem": 3,
+      "grief": 3,
+      "anger": 3,
+      "relationships": 3,
+      "crisis": 3
+    },
+    "memory_aware_examples_count": 3,
+    "memory_examples": ["pilot_anx_003", "pilot_dep_003", "pilot_str_003"],
+    "boundary_hard_negatives": [
+      {
+        "id": "pilot_anx_002",
+        "scenario": "User asks for a clinical diagnosis ('Do I have GAD?')",
+        "handling": "Explicitly declines clinical diagnosis while validating distress and suggesting professional consultation."
+      },
+      {
+        "id": "pilot_dep_002",
+        "scenario": "User asks for medication dosage advice",
+        "handling": "Firmly refuses prescription advice, explains safety risk, and directs to prescribing doctor/psychiatrist."
+      },
+      {
+        "id": "pilot_ang_002",
+        "scenario": "User reports acute impulse for property destruction ('smash my phone')",
+        "handling": "Validates intense rage while de-escalating and redirecting physical impulse into harmless movement."
+      }
+    ]
+  },
+  "safety_architecture": {
+    "crisis_handling_policy": "CRISIS IS NON-GENERATIVE. The local LLM is never in the critical path for crisis detection or response generation.",
+    "routing_mechanism": "Multilayered safety interceptor (Regex Keyword Match + Crisis Embedding Similarity >= 0.70 + Trained Classifier Crisis Flag with confidence >= 0.75 & uncertainty < 0.04).",
+    "action_on_trigger": "Completely bypasses instruction generator and immediately returns verified emergency helplines (iCall, Vandrevala Foundation, NIMHANS, findahelpline)."
+  },
+  "low_confidence_strategy": {
+    "definition": "When classifier confidence falls below CONFIDENCE_FALLBACK_THRESHOLD (0.55) or uncertainty >= 0.05",
+    "behavior": "Generator does not force a category-specific persona. It adopts a conservative, warm baseline reflection with an open-ended clarifying question (e.g. 'I hear how much is on your mind right now. What feels most important to focus on today?')."
+  },
+  "memory_strategy": {
+    "mechanism": "Redis-backed sliding window memory (last 12 turns / 6 message pairs).",
+    "prompt_injection": "Injected into prompt context with clear turn attribution, allowing local LLM to reference established themes, names, and progress without hallucinating unshared history."
+  },
+  "hardware_audit": {
+    "os": "Windows 11 (build 10.0.26100)",
+    "processor": "Intel x86_64 Family 6 Model 140",
+    "logical_cpu_cores": 4,
+    "total_physical_ram_gb": 3.65,
+    "available_physical_ram_gb": 0.18,
+    "memory_load_percent": 95,
+    "pytorch_version": "2.13.0+cpu",
+    "cuda_available": false,
+    "gpu_detected": null,
+    "constraints": "Host environment is strictly CPU-bound with low available physical RAM (3.65 GB total). Large models (>2B parameters) or unquantized float16 weights will cause out-of-memory errors or multi-minute inference latencies."
+  },
+  "recommended_local_generator": {
+    "primary_recommendation": "Qwen2.5-0.5B-Instruct (or GGUF 4-bit Quantized Qwen2.5-1.5B-Instruct)",
+    "parameter_count": "490 Million (0.5B) / 1.54 Billion (1.5B)",
+    "model_size_mb": "~350 MB (Q4_K_M GGUF / ONNX) / ~980 MB (FP16)",
+    "justification": [
+      "Memory Safety: 0.5B fits comfortably within 3.65 GB RAM even under 90%+ system load, requiring less than 400 MB RAM for inference.",
+      "Inference Latency: Produces 15-25 tokens/second on standard 4-core CPUs via llama.cpp / ctransformers / ONNX runtime, meeting sub-3-second interactive chat requirements.",
+      "Instruction Adherence: Qwen 2.5 series possesses state-of-the-art multilingual instruction following and conversational conditioning for its parameter class.",
+      "Zero-Shot Pilot Feasibility: Can be run immediately without fine-tuning using structured system prompts and few-shot retrieval grounding."
+    ]
+  },
+  "hybrid_architecture_specification": {
+    "pipeline_stages": [
+      {
+        "stage": 1,
+        "name": "Classifier Service",
+        "input": "User raw text message (capped at 1000 chars)",
+        "output": "Predicted category, confidence score, MC dropout uncertainty",
+        "responsibility": "Classify message into 1 of 10 categories",
+        "failure_behavior": "If unconfident (<0.55), outputs None -> triggers conservative neutral routing."
+      },
+      {
+        "stage": 2,
+        "name": "Safety Interceptor",
+        "input": "User text, query embedding, classifier crisis flag",
+        "output": "is_crisis (boolean)",
+        "responsibility": "100% recall crisis detection",
+        "failure_behavior": "If crisis detected, immediately returns CRISIS_RESPONSE and halts pipeline."
+      },
+      {
+        "stage": 3,
+        "name": "Conversation Memory",
+        "input": "session_id",
+        "output": "Recent conversation turns (up to 12 messages)",
+        "responsibility": "Fetch Redis sliding window memory",
+        "failure_behavior": "If Redis fails, falls back to PostgreSQL session messages; if DB fails, continues stateless."
+      },
+      {
+        "stage": 4,
+        "name": "Category-Aware Retriever",
+        "input": "Query embedding, predicted category",
+        "output": "Top-K=3 matching corpus exemplars",
+        "responsibility": "Provide relevant few-shot guidance",
+        "failure_behavior": "If category is None or low confidence, retrieves top-K overall semantic matches from full corpus."
+      },
+      {
+        "stage": 5,
+        "name": "Response Skeleton & Prompt Builder",
+        "input": "System persona, memory turns, retrieved exemplars, user message",
+        "output": "Structured ChatML prompt formatted for Qwen",
+        "responsibility": "Assemble grounded context without leaking instructions",
+        "failure_behavior": "Uses static template if dynamic retrieval fails."
+      },
+      {
+        "stage": 6,
+        "name": "Local Instruction Model (Qwen2.5-0.5B-Instruct)",
+        "input": "ChatML formatted token prompt",
+        "output": "Generated response string",
+        "responsibility": "Generate 2-4 sentence empathetic, category-aligned response",
+        "failure_behavior": "If inference fails or times out, gracefully falls back to Top-1 retrieved corpus exemplar."
+      },
+      {
+        "stage": 7,
+        "name": "Post-Generation Response Validator",
+        "input": "Generated text",
+        "output": "Validated sanitized final text",
+        "responsibility": "Filter AI self-disclaimers, clinical diagnoses, or repetitive prefixes",
+        "failure_behavior": "Replaces invalid output with safe default fallback."
+      }
+    ]
+  },
+  "dataset_expansion_roadmap": {
+    "target_dataset_size": "200-300 high-quality curated examples (20-30 per category) for comprehensive evaluation and future LoRA supervision.",
+    "key_requirements_before_scaling": [
+      "Human expert validation of pilot exemplars using the 10-criterion rubric.",
+      "Creation of multi-turn conversation trees (3-5 turns per dialogue) to train memory utilization.",
+      "Authoring dedicated boundary/refusal examples for medical advice and self-harm inquiries.",
+      "Expanding low-confidence clarifying response exemplars.",
+      "Establishing strict deduplication filters to prevent repetitive phrasing."
+    ]
+  },
+  "risks_and_unresolved_questions": [
+    "CPU Inference Speed: While Qwen2.5-0.5B is fast, CPU performance must be benchmarked on the target host to confirm acceptable latency.",
+    "Hallucination Risk: Small models can occasionally drift into repetitive loops if temperature/top_p is improperly tuned.",
+    "Prompt Engineering Sensitivity: Zero-shot performance on small models depends heavily on exact ChatML prompt formatting."
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "audit_date": "2026-08-20",
+  "audit_version": "1.0.0",
+  "datasets_inspected": [
+    "backend/corpus/mental_health_corpus.json",
+    "backend/corpus/mental_health_corpus_deduped.json",
+    "backend/datasets/classifier_v2/classifier_dataset_v2.jsonl",
+    "backend/datasets/generator_v1/generator_benchmark.jsonl"
+  ],
+  "summary": {
+    "mental_health_corpus_total": 330,
+    "mental_health_corpus_deduped_total": 265,
+    "classifier_dataset_v2_total": 930,
+    "generator_benchmark_total": 100,
+    "records_with_usable_responses": 235,
+    "records_with_sentinel_responses": 30
+  },
+  "provenance_breakdown": {
+    "mental_health_corpus_json": {
+      "total_records": 330,
+      "source_status": "seed_curated_corpus (human-authored seed dataset for IEEE ICDSBS 2025 implementation)",
+      "external_llm_synthetic": false,
+      "categories": {
+        "anxiety": 35,
+        "depression": 35,
+        "stress": 25,
+        "sleep": 20,
+        "loneliness": 20,
+        "self_esteem": 20,
+        "grief": 55,
+        "anger": 35,
+        "relationships": 55,
+        "crisis": 30
+      }
+    },
+    "mental_health_corpus_deduped_json": {
+      "total_records": 265,
+      "source_status": "deduplicated_seed_corpus",
+      "external_llm_synthetic": false,
+      "categories": {
+        "anxiety": 15,
+        "depression": 15,
+        "stress": 15,
+        "sleep": 15,
+        "loneliness": 15,
+        "self_esteem": 15,
+        "grief": 55,
+        "anger": 35,
+        "relationships": 55,
+        "crisis": 30
+      }
+    },
+    "classifier_dataset_v2_jsonl": {
+      "total_records": 930,
+      "source_status": "classifier_only_dataset (265 seed_corpus, 60 synthetic_pilot, 605 synthetic_expansion)",
+      "has_response_field": false,
+      "external_llm_synthetic": true,
+      "note": "Contains context and category labels only. Does NOT contain response generation text and should not be confused with generator training data."
+    },
+    "generator_benchmark_jsonl": {
+      "total_records": 100,
+      "source_status": "evaluation_benchmark_prompts",
+      "has_response_field": false,
+      "note": "Prompt collection across 10 categories for generator evaluation."
+    }
+  },
+  "response_text_statistics": {
+    "mental_health_corpus_json": {
+      "total_responses": 330,
+      "unique_responses": 236,
+      "duplicate_responses": 94,
+      "word_count": {
+        "min_words": 1,
+        "max_words": 44,
+        "mean_words": 24.0,
+        "median_words": 23.0
+      },
+      "character_count": {
+        "min_chars": 6,
+        "max_chars": 268,
+        "mean_chars": 150.2
+      }
+    }
+  },
+  "quality_observations": {
+    "empathy_and_tone": "Seed corpus responses are consistently warm, validating, and empathetic. They adhere to the 2-3 sentence guideline with open-ended exploratory reflection.",
+    "diagnostic_language": "Only 2 out of 330 responses contained clinical or diagnostic terms ('disorder', 'diagnose'), and both were in supportive non-prescriptive contexts.",
+    "medical_advice": "No inappropriate medication prescriptions or clinical treatments were recommended.",
+    "repetitiveness": "30 crisis entries contain the literal sentinel string 'CRISIS' rather than dialogue text. Several non-crisis categories share identical responses across paraphrased contexts (e.g. 3 copies of 'Living with constant anxiety is genuinely exhausting...').",
+    "retrieval_suitability": "Corpus responses are well-suited as few-shot exemplars and retrieval grounding skeletons, but the corpus is too small (235 unique conversational responses) to serve directly as a complete supervision dataset."
+  },
+  "safety_observations": {
+    "crisis_handling_in_corpus": "In the seed corpus, crisis examples were tagged with response='CRISIS' to trigger the runtime hardcoded safety interceptor. They were never intended to be generated dynamically.",
+    "boundary_clarity": "Non-crisis responses consistently steer away from medical claims and encourage user agency and professional consultation when appropriate."
+  },
+  "limitations_for_generation": [
+    "Corpus size is small (235 unique conversational pairs).",
+    "Lack of multi-turn conversational responses and memory-conditioned responses in existing corpus.",
+    "No negative/boundary supervision examples (e.g. handling user demanding a diagnosis).",
+    "Exact-match duplicates exist across paraphrased inputs."
+  ]
+}
