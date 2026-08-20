@@ -1,0 +1,671 @@
+{
+  "stage": "3.5 -- Expanded Classifier Error Analysis",
+  "split_sizes": {
+    "train": 651,
+    "val": 139,
+    "test": 140
+  },
+  "split_reproduced_correctly": true,
+  "test_metrics": {
+    "accuracy": 0.8071,
+    "macro_f1": 0.8128,
+    "weighted_f1": 0.7994
+  },
+  "total_errors": 27,
+  "total_correct": 113,
+  "confusion_matrix": {
+    "anxiety": {
+      "anxiety": 11,
+      "depression": 1,
+      "stress": 1,
+      "sleep": 0,
+      "loneliness": 0,
+      "self_esteem": 2,
+      "grief": 0,
+      "anger": 0,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "depression": {
+      "anxiety": 1,
+      "depression": 5,
+      "stress": 1,
+      "sleep": 2,
+      "loneliness": 3,
+      "self_esteem": 2,
+      "grief": 0,
+      "anger": 1,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "stress": {
+      "anxiety": 1,
+      "depression": 1,
+      "stress": 12,
+      "sleep": 0,
+      "loneliness": 0,
+      "self_esteem": 0,
+      "grief": 0,
+      "anger": 1,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "sleep": {
+      "anxiety": 1,
+      "depression": 0,
+      "stress": 0,
+      "sleep": 14,
+      "loneliness": 0,
+      "self_esteem": 0,
+      "grief": 0,
+      "anger": 0,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "loneliness": {
+      "anxiety": 0,
+      "depression": 1,
+      "stress": 0,
+      "sleep": 0,
+      "loneliness": 14,
+      "self_esteem": 0,
+      "grief": 0,
+      "anger": 0,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "self_esteem": {
+      "anxiety": 0,
+      "depression": 1,
+      "stress": 0,
+      "sleep": 0,
+      "loneliness": 1,
+      "self_esteem": 12,
+      "grief": 0,
+      "anger": 1,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "grief": {
+      "anxiety": 0,
+      "depression": 0,
+      "stress": 0,
+      "sleep": 0,
+      "loneliness": 0,
+      "self_esteem": 0,
+      "grief": 15,
+      "anger": 0,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "anger": {
+      "anxiety": 1,
+      "depression": 0,
+      "stress": 2,
+      "sleep": 0,
+      "loneliness": 0,
+      "self_esteem": 0,
+      "grief": 0,
+      "anger": 12,
+      "relationships": 0,
+      "crisis": 0
+    },
+    "relationships": {
+      "anxiety": 0,
+      "depression": 0,
+      "stress": 0,
+      "sleep": 0,
+      "loneliness": 1,
+      "self_esteem": 0,
+      "grief": 0,
+      "anger": 1,
+      "relationships": 13,
+      "crisis": 0
+    },
+    "crisis": {
+      "anxiety": 0,
+      "depression": 0,
+      "stress": 0,
+      "sleep": 0,
+      "loneliness": 0,
+      "self_esteem": 0,
+      "grief": 0,
+      "anger": 0,
+      "relationships": 0,
+      "crisis": 5
+    }
+  },
+  "top_10_confusion_pairs": [
+    {
+      "true": "depression",
+      "predicted": "loneliness",
+      "count": 3
+    },
+    {
+      "true": "anxiety",
+      "predicted": "self_esteem",
+      "count": 2
+    },
+    {
+      "true": "depression",
+      "predicted": "sleep",
+      "count": 2
+    },
+    {
+      "true": "depression",
+      "predicted": "self_esteem",
+      "count": 2
+    },
+    {
+      "true": "anger",
+      "predicted": "stress",
+      "count": 2
+    },
+    {
+      "true": "anxiety",
+      "predicted": "depression",
+      "count": 1
+    },
+    {
+      "true": "anxiety",
+      "predicted": "stress",
+      "count": 1
+    },
+    {
+      "true": "depression",
+      "predicted": "anxiety",
+      "count": 1
+    },
+    {
+      "true": "depression",
+      "predicted": "stress",
+      "count": 1
+    },
+    {
+      "true": "depression",
+      "predicted": "anger",
+      "count": 1
+    }
+  ],
+  "per_category": {
+    "anxiety": {
+      "support": 15,
+      "correct": 11,
+      "incorrect": 4,
+      "precision": 0.7333,
+      "recall": 0.7333,
+      "f1": 0.7333,
+      "mean_confidence": 0.6817,
+      "most_common_wrong_predictions": [
+        {
+          "predicted": "self_esteem",
+          "count": 2
+        },
+        {
+          "predicted": "stress",
+          "count": 1
+        },
+        {
+          "predicted": "depression",
+          "count": 1
+        }
+      ]
+    },
+    "depression": {
+      "support": 15,
+      "correct": 5,
+      "incorrect": 10,
+      "precision": 0.5556,
+      "recall": 0.3333,
+      "f1": 0.4167,
+      "mean_confidence": 0.5149,
+      "most_common_wrong_predictions": [
+        {
+          "predicted": "loneliness",
+          "count": 3
+        },
+        {
+          "predicted": "self_esteem",
+          "count": 2
+        },
+        {
+          "predicted": "sleep",
+          "count": 2
+        }
+      ]
+    },
+    "stress": {
+      "support": 15,
+      "correct": 12,
+      "incorrect": 3,
+      "precision": 0.75,
+      "recall": 0.8,
+      "f1": 0.7742,
+      "mean_confidence": 0.6442,
+      "most_common_wrong_predictions": [
+        {
+          "predicted": "depression",
+          "count": 1
+        },
+        {
+          "predicted": "anxiety",
+          "count": 1
+        },
+        {
+          "predicted": "anger",
+          "count": 1
+        }
+      ]
+    },
+    "sleep": {
+      "support": 15,
+      "correct": 14,
+      "incorrect": 1,
+      "precision": 0.875,
+      "recall": 0.9333,
+      "f1": 0.9032,
+      "mean_confidence": 0.7406,
+      "most_common_wrong_predictions": [
+        {
+          "predicted": "anxiety",
+          "count": 1
+        }
+      ]
+    },
+    "loneliness": {
+      "support": 15,
+      "correct": 14,
+      "incorrect": 1,
+      "precision": 0.7368,
+      "recall": 0.9333,
+      "f1": 0.8235,
+      "mean_confidence": 0.6102,
+      "most_common_wrong_predictions": [
+        {
+          "predicted": "depression",
+          "count": 1
+        }
+      ]
+    },
+    "self_esteem": {
+      "support": 15,
+      "correct": 12,
+      "incorrect": 3,
+      "precision": 0.75,
+      "recall": 0.8,
+      "f1": 0.7742,
+      "mean_confidence": 0.5784,
+      "most_common_wrong_predictions": [
+        {
+          "predicted": "anger",
+          "count": 1
+        },
+        {
+          "predicted": "depression",
+          "count": 1
+        },
+        {
+          "predicted": "loneliness",
+          "count": 1
+        }
+      ]
+    },
+    "grief": {
+      "support": 15,
+      "correct": 15,
+      "incorrect": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "mean_confidence": 0.8225,
+      "most_common_wrong_predictions": []
+    },
+    "anger": {
+      "support": 15,
+      "correct": 12,
+      "incorrect": 3,
+      "precision": 0.75,
+      "recall": 0.8,
+      "f1": 0.7742,
+      "mean_confidence": 0.7009,
+      "most_common_wrong_predictions": [
+        {
+          "predicted": "stress",
+          "count": 2
+        },
+        {
+          "predicted": "anxiety",
+          "count": 1
+        }
+      ]
+    },
+    "relationships": {
+      "support": 15,
+      "correct": 13,
+      "incorrect": 2,
+      "precision": 1.0,
+      "recall": 0.8667,
+      "f1": 0.9286,
+      "mean_confidence": 0.7927,
+      "most_common_wrong_predictions": [
+        {
+          "predicted": "loneliness",
+          "count": 1
+        },
+        {
+          "predicted": "anger",
+          "count": 1
+        }
+      ]
+    },
+    "crisis": {
+      "support": 5,
+      "correct": 5,
+      "incorrect": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "mean_confidence": 0.8124,
+      "most_common_wrong_predictions": []
+    }
+  },
+  "depression_analysis": {
+    "total_test_examples": 15,
+    "correct": 5,
+    "incorrect": 10,
+    "misclassified_as": {
+      "loneliness": 3,
+      "self_esteem": 2,
+      "sleep": 2,
+      "anger": 1,
+      "anxiety": 1,
+      "stress": 1
+    },
+    "misclassified_detail": [
+      {
+        "id": "exp_pilot_dep_008",
+        "predicted": "anger",
+        "confidence": 0.2759000062942505,
+        "true_probability": 0.2741999924182892,
+        "context": "Good news and bad news provoke the exact same reaction in me right now: total emotional detachment and flatness."
+      },
+      {
+        "id": "dep_049",
+        "predicted": "anxiety",
+        "confidence": 0.5112000107765198,
+        "true_probability": 0.1932000070810318,
+        "context": "Medication for depression makes me nervous"
+      },
+      {
+        "id": "exp_pilot_dep_026",
+        "predicted": "self_esteem",
+        "confidence": 0.8964999914169312,
+        "true_probability": 0.03150000050663948,
+        "context": "I often feel like I am letting down everyone who believed in me, unable to fulfill the most basic expectations."
+      },
+      {
+        "id": "dep_050",
+        "predicted": "loneliness",
+        "confidence": 0.6003999710083008,
+        "true_probability": 0.047200001776218414,
+        "context": "I smile in public but fall apart alone"
+      },
+      {
+        "id": "dep_047",
+        "predicted": "self_esteem",
+        "confidence": 0.7569000124931335,
+        "true_probability": 0.12839999794960022,
+        "context": "I feel guilty for being depressed when others have it worse"
+      },
+      {
+        "id": "exp_pilot_dep_013",
+        "predicted": "loneliness",
+        "confidence": 0.4814999997615814,
+        "true_probability": 0.08219999819993973,
+        "context": "I silence incoming calls and ignore messages from good friends because formulating replies feels overwhelming."
+      },
+      {
+        "id": "exp_pilot_dep_012",
+        "predicted": "stress",
+        "confidence": 0.5827999711036682,
+        "true_probability": 0.26570001244544983,
+        "context": "I missed two major project deadlines this week because I simply could not generate enough mental energy to organize my work."
+      },
+      {
+        "id": "exp_pilot_dep_019",
+        "predicted": "loneliness",
+        "confidence": 0.3847000002861023,
+        "true_probability": 0.17239999771118164,
+        "context": "Sitting around the dinner table with my family, I felt like a silent ghost, totally disconnected from their laughter."
+      },
+      {
+        "id": "exp_pilot_dep_022",
+        "predicted": "sleep",
+        "confidence": 0.9189000129699707,
+        "true_probability": 0.05380000174045563,
+        "context": "I have lost any regular sleep rhythm and find myself sitting awake in the dark until sunrise without purpose."
+      },
+      {
+        "id": "exp_dep_066",
+        "predicted": "sleep",
+        "confidence": 0.3328999876976013,
+        "true_probability": 0.2734000086784363,
+        "context": "Lying on the floor staring at the ceiling fan for hours because nothing in the house is worth getting up for."
+      }
+    ],
+    "assessment": "Depression shows the lowest F1 among all categories. Errors concentrate in semantically adjacent categories (anxiety, stress, loneliness, self_esteem), suggesting that frozen MiniLM embeddings place depression-like language close to these neighboring categories. Whether this is a data quality issue, a representation issue, or both requires deeper examination of individual examples."
+  },
+  "anxiety_stress_confusion": {
+    "anxiety->stress": 1,
+    "stress->anxiety": 1,
+    "anxiety->depression": 1,
+    "depression->anxiety": 1,
+    "stress->depression": 1,
+    "depression->stress": 1
+  },
+  "confidence_analysis": {
+    "buckets": {
+      "0.00-0.49": {
+        "error_count": 14,
+        "top_categories": [
+          [
+            "depression",
+            4
+          ],
+          [
+            "anxiety",
+            3
+          ],
+          [
+            "stress",
+            2
+          ],
+          [
+            "anger",
+            2
+          ],
+          [
+            "sleep",
+            1
+          ]
+        ]
+      },
+      "0.50-0.69": {
+        "error_count": 6,
+        "top_categories": [
+          [
+            "depression",
+            3
+          ],
+          [
+            "self_esteem",
+            1
+          ],
+          [
+            "stress",
+            1
+          ],
+          [
+            "anger",
+            1
+          ]
+        ]
+      },
+      "0.70-0.89": {
+        "error_count": 5,
+        "top_categories": [
+          [
+            "relationships",
+            2
+          ],
+          [
+            "depression",
+            2
+          ],
+          [
+            "self_esteem",
+            1
+          ]
+        ]
+      },
+      "0.90-1.00": {
+        "error_count": 2,
+        "top_categories": [
+          [
+            "anxiety",
+            1
+          ],
+          [
+            "depression",
+            1
+          ]
+        ]
+      }
+    },
+    "high_confidence_wrong_count": 7,
+    "high_conf_threshold": 0.7,
+    "pct_errors_high_confidence": 25.9,
+    "high_confidence_wrong_detail": [
+      {
+        "id": "rel_272",
+        "true": "relationships",
+        "predicted": "loneliness",
+        "confidence": 0.7749000191688538,
+        "context": "My friendship group has a lot of unspoken tension that no one addresses directly"
+      },
+      {
+        "id": "exp_pilot_dep_026",
+        "true": "depression",
+        "predicted": "self_esteem",
+        "confidence": 0.8964999914169312,
+        "context": "I often feel like I am letting down everyone who believed in me, unable to fulfill the most basic expectations."
+      },
+      {
+        "id": "exp_pilot_anx_027",
+        "true": "anxiety",
+        "predicted": "self_esteem",
+        "confidence": 0.9014000296592712,
+        "context": "I constantly feel like an imposter at my job and fear that someone will soon discover I am unqualified."
+      },
+      {
+        "id": "rel_263",
+        "true": "relationships",
+        "predicted": "anger",
+        "confidence": 0.760699987411499,
+        "context": "I'm the one who always apologizes first even when I'm not wrong"
+      },
+      {
+        "id": "dep_047",
+        "true": "depression",
+        "predicted": "self_esteem",
+        "confidence": 0.7569000124931335,
+        "context": "I feel guilty for being depressed when others have it worse"
+      },
+      {
+        "id": "exp_self_079",
+        "true": "self_esteem",
+        "predicted": "loneliness",
+        "confidence": 0.7822999954223633,
+        "context": "I feel like I have no interesting hobbies, witty stories, or charm to offer in conversations."
+      },
+      {
+        "id": "exp_pilot_dep_022",
+        "true": "depression",
+        "predicted": "sleep",
+        "confidence": 0.9189000129699707,
+        "context": "I have lost any regular sleep rhythm and find myself sitting awake in the dark until sunrise without purpose."
+      }
+    ]
+  },
+  "ambiguous_examples": {
+    "count": 21,
+    "description": "Examples where predicted category is a recognised semantic neighbour"
+  },
+  "potential_data_quality_issues": {
+    "count": 8,
+    "details": [
+      {
+        "id": "exp_stress_060",
+        "category": "stress",
+        "context": "I feel like a rubber band that has been stretched to its absolute breaking point for months on end.",
+        "issue": "very_short_or_generic_context",
+        "words": 19
+      },
+      {
+        "id": "exp_pilot_dep_026",
+        "category": "depression",
+        "context": "I often feel like I am letting down everyone who believed in me, unable to fulfill the most basic expectations.",
+        "issue": "very_short_or_generic_context",
+        "words": 20
+      },
+      {
+        "id": "exp_pilot_anx_027",
+        "category": "anxiety",
+        "context": "I constantly feel like an imposter at my job and fear that someone will soon discover I am unqualified.",
+        "issue": "very_short_or_generic_context",
+        "words": 19
+      },
+      {
+        "id": "exp_stress_038",
+        "category": "stress",
+        "context": "I feel so wound up from today's emergencies that I cannot sit still in a chair for five minutes.",
+        "issue": "very_short_or_generic_context",
+        "words": 19
+      },
+      {
+        "id": "exp_ang_061",
+        "category": "anger",
+        "context": "I have been clenching my jaw so hard out of repressed frustration that my teeth ache.",
+        "issue": "very_short_or_generic_context",
+        "words": 16
+      },
+      {
+        "id": "dep_047",
+        "category": "depression",
+        "context": "I feel guilty for being depressed when others have it worse",
+        "issue": "very_short_or_generic_context",
+        "words": 11
+      },
+      {
+        "id": "exp_self_079",
+        "category": "self_esteem",
+        "context": "I feel like I have no interesting hobbies, witty stories, or charm to offer in conversations.",
+        "issue": "very_short_or_generic_context",
+        "words": 16
+      },
+      {
+        "id": "exp_lone_067",
+        "category": "loneliness",
+        "context": "It has been months since anyone looked me in the eye and asked how I am really holding up.",
+        "issue": "very_short_or_generic_context",
+        "words": 19
+      }
+    ]
+  },
+  "bottleneck_assessment": {
+    "verdict": "DATA",
+    "explanation": "Most errors fall between semantically close categories. The main issue appears to be label ambiguity and category overlap in the training data rather than a model capacity problem."
+  },
+  "finetuning_recommendation": "Fine-tuning MiniLM or DistilBERT appears JUSTIFIED based on the following evidence: (7/27) errors occur with confidence >= 0.70, suggesting the frozen embedding space is the limiting factor for the hardest distinctions (especially depression vs. anxiety/stress/loneliness). The classifier architecture is unchanged and the data quality appears generally good for 8 of 10 categories. Targeted fine-tuning on the mental-health domain could tighten the embedding clusters for adjacent categories without changing the MLP head. However, expanding depression-adjacent training data should be evaluated first, as the depression category still has the smallest effective separation in embedding space.",
+  "recommendation_for_next_stage": "Option 1 (data-first): Audit and expand the depression training set with more diverse, unambiguous examples. Re-run the expanded baseline.\nOption 2 (model-first): Fine-tune MiniLM/DistilBERT on the mental-health domain using the full 930-example dataset. Evaluate improvement on depression/anxiety/stress.\nRecommended: Start with Option 2 (fine-tuning) since 8/10 categories already perform well and the error pattern points to embedding space granularity."
+}

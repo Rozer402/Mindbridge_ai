@@ -1,0 +1,182 @@
+{
+  "anxiety": {
+    "support": 15,
+    "correct": 11,
+    "incorrect": 4,
+    "precision": 0.7333,
+    "recall": 0.7333,
+    "f1": 0.7333,
+    "mean_confidence": 0.6817,
+    "most_common_wrong_predictions": [
+      {
+        "predicted": "self_esteem",
+        "count": 2
+      },
+      {
+        "predicted": "stress",
+        "count": 1
+      },
+      {
+        "predicted": "depression",
+        "count": 1
+      }
+    ]
+  },
+  "depression": {
+    "support": 15,
+    "correct": 5,
+    "incorrect": 10,
+    "precision": 0.5556,
+    "recall": 0.3333,
+    "f1": 0.4167,
+    "mean_confidence": 0.5149,
+    "most_common_wrong_predictions": [
+      {
+        "predicted": "loneliness",
+        "count": 3
+      },
+      {
+        "predicted": "self_esteem",
+        "count": 2
+      },
+      {
+        "predicted": "sleep",
+        "count": 2
+      }
+    ]
+  },
+  "stress": {
+    "support": 15,
+    "correct": 12,
+    "incorrect": 3,
+    "precision": 0.75,
+    "recall": 0.8,
+    "f1": 0.7742,
+    "mean_confidence": 0.6442,
+    "most_common_wrong_predictions": [
+      {
+        "predicted": "depression",
+        "count": 1
+      },
+      {
+        "predicted": "anxiety",
+        "count": 1
+      },
+      {
+        "predicted": "anger",
+        "count": 1
+      }
+    ]
+  },
+  "sleep": {
+    "support": 15,
+    "correct": 14,
+    "incorrect": 1,
+    "precision": 0.875,
+    "recall": 0.9333,
+    "f1": 0.9032,
+    "mean_confidence": 0.7406,
+    "most_common_wrong_predictions": [
+      {
+        "predicted": "anxiety",
+        "count": 1
+      }
+    ]
+  },
+  "loneliness": {
+    "support": 15,
+    "correct": 14,
+    "incorrect": 1,
+    "precision": 0.7368,
+    "recall": 0.9333,
+    "f1": 0.8235,
+    "mean_confidence": 0.6102,
+    "most_common_wrong_predictions": [
+      {
+        "predicted": "depression",
+        "count": 1
+      }
+    ]
+  },
+  "self_esteem": {
+    "support": 15,
+    "correct": 12,
+    "incorrect": 3,
+    "precision": 0.75,
+    "recall": 0.8,
+    "f1": 0.7742,
+    "mean_confidence": 0.5784,
+    "most_common_wrong_predictions": [
+      {
+        "predicted": "anger",
+        "count": 1
+      },
+      {
+        "predicted": "depression",
+        "count": 1
+      },
+      {
+        "predicted": "loneliness",
+        "count": 1
+      }
+    ]
+  },
+  "grief": {
+    "support": 15,
+    "correct": 15,
+    "incorrect": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "mean_confidence": 0.8225,
+    "most_common_wrong_predictions": []
+  },
+  "anger": {
+    "support": 15,
+    "correct": 12,
+    "incorrect": 3,
+    "precision": 0.75,
+    "recall": 0.8,
+    "f1": 0.7742,
+    "mean_confidence": 0.7009,
+    "most_common_wrong_predictions": [
+      {
+        "predicted": "stress",
+        "count": 2
+      },
+      {
+        "predicted": "anxiety",
+        "count": 1
+      }
+    ]
+  },
+  "relationships": {
+    "support": 15,
+    "correct": 13,
+    "incorrect": 2,
+    "precision": 1.0,
+    "recall": 0.8667,
+    "f1": 0.9286,
+    "mean_confidence": 0.7927,
+    "most_common_wrong_predictions": [
+      {
+        "predicted": "loneliness",
+        "count": 1
+      },
+      {
+        "predicted": "anger",
+        "count": 1
+      }
+    ]
+  },
+  "crisis": {
+    "support": 5,
+    "correct": 5,
+    "incorrect": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "mean_confidence": 0.8124,
+    "most_common_wrong_predictions": []
+  }
+}
