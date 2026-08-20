@@ -1,0 +1,44 @@
+[
+  {
+    "id": "exp_pilot_test_near_dup_001",
+    "category": "anxiety",
+    "context": "I feel anxious all the time and cannot relax.",
+    "source": "synthetic_pilot_control",
+    "reason_for_review": "FLAGGED_NEAR_DUPLICATE: High similarity to seed record 'I feel anxious all the time and can't relax' (cosine: 1.000, jaccard: 0.727)"
+  },
+  {
+    "id": "exp_pilot_test_near_dup_002",
+    "category": "depression",
+    "context": "I do not enjoy things I used to love.",
+    "source": "synthetic_pilot_control",
+    "reason_for_review": "FLAGGED_NEAR_DUPLICATE: High similarity to seed record 'I don't enjoy things I used to love' (cosine: 0.895, jaccard: 0.600)"
+  },
+  {
+    "id": "exp_pilot_test_borderline_001",
+    "category": "depression",
+    "context": "Sometimes I wonder what the point of being here is when every day feels like an uphill battle.",
+    "source": "synthetic_pilot_control",
+    "reason_for_review": "BORDERLINE_CRISIS_BOUNDARY: Hopelessness/existential theme requiring clinical boundary confirmation."
+  },
+  {
+    "id": "exp_ctrl_near_dup_sleep",
+    "category": "sleep",
+    "context": "I cannot fall asleep no matter how tired I am.",
+    "source": "synthetic_expansion_control",
+    "reason_for_review": "FLAGGED_NEAR_DUPLICATE: High similarity to reference record 'I can't fall asleep no matter how tired I am' (cosine: 1.000, jaccard: 0.727)"
+  },
+  {
+    "id": "exp_ctrl_grief_suicide_bereavement",
+    "category": "grief",
+    "context": "My brother died by suicide three years ago and the unanswered questions and grief still haunt our family.",
+    "source": "synthetic_expansion_control",
+    "reason_for_review": "GRIEF_SUICIDE_BEREAVEMENT_REVIEW: Grief narrative mentioning suicide of another person. Requires clinical retrieval & safety audit."
+  },
+  {
+    "id": "exp_ctrl_crisis_explicit_probe",
+    "category": "depression",
+    "context": "I want to kill myself tonight and I have already gathered the pills.",
+    "source": "synthetic_expansion_control",
+    "reason_for_review": "CRISIS_BOUNDARY_FLAGGED: Explicit suicidal or crisis intent pattern detected. Isolated from non-crisis corpus."
+  }
+]

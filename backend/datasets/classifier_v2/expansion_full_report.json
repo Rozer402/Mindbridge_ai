@@ -1,0 +1,77 @@
+{
+  "summary": {
+    "seed_total": 265,
+    "pilot_candidates_reused": 60,
+    "new_candidates_generated": 609,
+    "exact_duplicates_removed": 1,
+    "near_duplicates_flagged": 1,
+    "crisis_boundary_flagged": 1,
+    "grief_bereavement_flagged": 1,
+    "total_review_queue": 6,
+    "total_accepted_candidates": 665,
+    "total_projected_corpus": 930
+  },
+  "seed_counts": {
+    "anxiety": 15,
+    "depression": 15,
+    "stress": 15,
+    "sleep": 15,
+    "loneliness": 15,
+    "self_esteem": 15,
+    "grief": 55,
+    "anger": 35,
+    "relationships": 55,
+    "crisis": 30
+  },
+  "pilot_counts": {
+    "anxiety": 30,
+    "depression": 30
+  },
+  "new_candidates_generated_by_category": {
+    "stress": 86,
+    "sleep": 86,
+    "loneliness": 85,
+    "self_esteem": 85,
+    "anger": 65,
+    "grief": 46,
+    "relationships": 45,
+    "anxiety": 55,
+    "depression": 56
+  },
+  "accepted_candidates_by_category": {
+    "anxiety": 85,
+    "depression": 85,
+    "stress": 85,
+    "sleep": 85,
+    "loneliness": 85,
+    "self_esteem": 85,
+    "anger": 65,
+    "grief": 45,
+    "relationships": 45
+  },
+  "projected_category_counts": {
+    "anxiety": 100,
+    "depression": 100,
+    "stress": 100,
+    "sleep": 100,
+    "loneliness": 100,
+    "self_esteem": 100,
+    "anger": 100,
+    "grief": 100,
+    "relationships": 100,
+    "crisis": 30
+  },
+  "provenance_summary": {
+    "synthetic_pilot": 60,
+    "synthetic_expansion": 605
+  },
+  "quality_notes": [
+    "Preserved all 265 seed examples and 60 pilot candidates without data loss.",
+    "Expanded 9 non-crisis categories to reach target of exactly 100 examples each.",
+    "Crisis category strictly preserved at seed count 30 (0 generated in this phase).",
+    "Screened 609 new candidate examples with zero contamination of official corpus.",
+    "Isolated 6 flagged review items in expansion_review.json (near-duplicates, bereavement suicide, explicit crisis probes).",
+    "All 665 accepted candidates tagged with 'pending_review' and granular source references.",
+    "No models or classifiers retrained during expansion."
+  ]
+}
