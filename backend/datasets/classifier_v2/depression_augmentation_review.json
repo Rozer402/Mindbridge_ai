@@ -1,0 +1,213 @@
+{
+  "total_generated": 40,
+  "exact_duplicates": [],
+  "near_duplicates": [],
+  "safety_quarantined": [],
+  "rejected": [],
+  "approved": [
+    {
+      "id": "dep_aug_001",
+      "context": "There is a flat, gray sadness that follows me through every hour of the day regardless of what I am doing or who I am with.",
+      "focus": "persistent_low_mood"
+    },
+    {
+      "id": "dep_aug_002",
+      "context": "I wake up each morning with the same dull, heavy feeling already in place before I have even thought about the day ahead.",
+      "focus": "persistent_low_mood"
+    },
+    {
+      "id": "dep_aug_003",
+      "context": "The low mood that has been sitting with me for months does not lift at any point during the day; it just varies from heavy to heavier.",
+      "focus": "persistent_low_mood"
+    },
+    {
+      "id": "dep_aug_004",
+      "context": "Some mornings the sadness is quieter and some mornings it is louder, but it has not been completely absent for as long as I can remember.",
+      "focus": "persistent_low_mood"
+    },
+    {
+      "id": "dep_aug_005",
+      "context": "I carry a quiet, persistent ache throughout the day that I cannot trace back to any specific cause or event.",
+      "focus": "persistent_low_mood"
+    },
+    {
+      "id": "dep_aug_006",
+      "context": "Hobbies and activities I spent years building up have lost every trace of appeal; I can pick them up but feel nothing while doing them.",
+      "focus": "anhedonia"
+    },
+    {
+      "id": "dep_aug_007",
+      "context": "I sat through a meal at my favorite restaurant and felt no enjoyment whatsoever; the flavors simply registered without producing any pleasure.",
+      "focus": "anhedonia"
+    },
+    {
+      "id": "dep_aug_008",
+      "context": "Winning at something I worked hard for produced zero satisfaction; I just noted the outcome and felt nothing.",
+      "focus": "anhedonia"
+    },
+    {
+      "id": "dep_aug_009",
+      "context": "I cannot find genuine pleasure in anything lately; activities feel like checkboxes I am moving through rather than things I actually experience.",
+      "focus": "anhedonia"
+    },
+    {
+      "id": "dep_aug_010",
+      "context": "My curiosity has completely dried up; I used to want to learn everything and now I cannot bring myself to care about any of it.",
+      "focus": "anhedonia"
+    },
+    {
+      "id": "dep_aug_011",
+      "context": "I read the same paragraph four times and still cannot retain what it says; my mind simply will not hold information right now.",
+      "focus": "cognitive_fog"
+    },
+    {
+      "id": "dep_aug_012",
+      "context": "Making even minor decisions feels disproportionately difficult; I stood in a grocery aisle for ten minutes unable to choose between two items.",
+      "focus": "cognitive_fog"
+    },
+    {
+      "id": "dep_aug_013",
+      "context": "Conversations require so much effort to follow that I often nod along without actually processing what someone said to me.",
+      "focus": "cognitive_fog"
+    },
+    {
+      "id": "dep_aug_014",
+      "context": "My ability to plan and think ahead has deteriorated noticeably; tasks that used to be automatic now require deliberate, exhausting effort.",
+      "focus": "cognitive_fog"
+    },
+    {
+      "id": "dep_aug_015",
+      "context": "I keep losing track of what I was in the middle of doing; my attention drifts and I forget mid-task what the task even was.",
+      "focus": "cognitive_fog"
+    },
+    {
+      "id": "dep_aug_016",
+      "context": "Things that used to give my life a sense of direction and purpose now seem completely arbitrary and not worth pursuing.",
+      "focus": "loss_of_meaning"
+    },
+    {
+      "id": "dep_aug_017",
+      "context": "I can complete all the actions of a normal day but cannot explain to myself why any of it matters or where it is leading.",
+      "focus": "loss_of_meaning"
+    },
+    {
+      "id": "dep_aug_018",
+      "context": "I used to have goals I was working toward; now when I try to think about the future, I feel a blank wall where motivation used to be.",
+      "focus": "loss_of_meaning"
+    },
+    {
+      "id": "dep_aug_019",
+      "context": "The things my peers seem excited and driven by simply produce no resonance in me anymore; I have lost the feeling that any of it is for me.",
+      "focus": "loss_of_meaning"
+    },
+    {
+      "id": "dep_aug_020",
+      "context": "Completing a task that took genuine effort produces no sense of accomplishment; I just move to the next one feeling exactly the same.",
+      "focus": "loss_of_meaning"
+    },
+    {
+      "id": "dep_aug_021",
+      "context": "I watch people around me react to news with emotion and I observe it intellectually but cannot feel any corresponding reaction myself.",
+      "focus": "emotional_blunting"
+    },
+    {
+      "id": "dep_aug_022",
+      "context": "Something that would normally make me genuinely happy happened today and I felt a flat, distant acknowledgment and nothing more.",
+      "focus": "emotional_blunting"
+    },
+    {
+      "id": "dep_aug_023",
+      "context": "My range of emotional response has compressed; I rarely feel strongly positive or strongly negative, just an unvarying flatness.",
+      "focus": "emotional_blunting"
+    },
+    {
+      "id": "dep_aug_024",
+      "context": "I used to feel things deeply but now it is as if a thick layer of insulation has formed between me and every experience.",
+      "focus": "emotional_blunting"
+    },
+    {
+      "id": "dep_aug_025",
+      "context": "Even upsetting news arrives at a distance and I observe my absence of reaction with a kind of numb detachment.",
+      "focus": "emotional_blunting"
+    },
+    {
+      "id": "dep_aug_026",
+      "context": "I know exactly what I need to do and I cannot make myself start; the gap between knowing and doing has become impossible to cross.",
+      "focus": "amotivation"
+    },
+    {
+      "id": "dep_aug_027",
+      "context": "Simple tasks that take other people minutes sit undone for weeks because I cannot generate the internal energy to begin them.",
+      "focus": "amotivation"
+    },
+    {
+      "id": "dep_aug_028",
+      "context": "Even activities I genuinely want to do cannot clear the threshold of effort it takes for me to actually begin them.",
+      "focus": "amotivation"
+    },
+    {
+      "id": "dep_aug_029",
+      "context": "I spend hours intending to do something specific and then reach the end of the day having not moved toward it at all.",
+      "focus": "amotivation"
+    },
+    {
+      "id": "dep_aug_030",
+      "context": "My drive to pursue anything, even things that benefit me directly, has gone quiet in a way I cannot will myself out of.",
+      "focus": "amotivation"
+    },
+    {
+      "id": "dep_aug_031",
+      "context": "My body feels heavier than it should be at every point in the day; standing up and crossing a room requires deliberate effort.",
+      "focus": "physical_heaviness"
+    },
+    {
+      "id": "dep_aug_032",
+      "context": "There is a persistent physical weight to my limbs that makes ordinary movement feel disproportionate to the actual effort required.",
+      "focus": "physical_heaviness"
+    },
+    {
+      "id": "dep_aug_033",
+      "context": "I move more slowly than I used to and find myself stopping to rest during tasks that should require no effort at all.",
+      "focus": "physical_heaviness"
+    },
+    {
+      "id": "dep_aug_034",
+      "context": "I have let routine self-care activities slip to the bare minimum because finding any reason to maintain them feels beyond me right now.",
+      "focus": "self_care_decline"
+    },
+    {
+      "id": "dep_aug_035",
+      "context": "Personal hygiene tasks I managed automatically for years now have to be consciously negotiated with myself each day.",
+      "focus": "self_care_decline"
+    },
+    {
+      "id": "dep_aug_036",
+      "context": "Positive experiences pass through me without leaving any residue of good feeling; the uplift simply does not stick the way it used to.",
+      "focus": "anhedonia_positive_affect"
+    },
+    {
+      "id": "dep_aug_037",
+      "context": "Spending time with people I love leaves me feeling no warmer or lighter than I felt before; the connection is not reaching whatever part of me responds to warmth.",
+      "focus": "anhedonia_positive_affect"
+    },
+    {
+      "id": "dep_aug_038",
+      "context": "I cannot remember the last time I felt genuinely content rather than simply not actively distressed.",
+      "focus": "anhedonia_positive_affect"
+    },
+    {
+      "id": "dep_aug_039",
+      "context": "The future no longer feels real or accessible to me; I can plan in words but I cannot actually imagine experiencing any of it.",
+      "focus": "loss_of_future"
+    },
+    {
+      "id": "dep_aug_040",
+      "context": "I used to feel a pull toward things I was looking forward to; now the future is just a featureless extension of the present flatness.",
+      "focus": "loss_of_future"
+    }
+  ],
+  "total_rejected": 0,
+  "total_approved": 40,
+  "total_quarantined": 0,
+  "near_dup_threshold": 0.35
+}

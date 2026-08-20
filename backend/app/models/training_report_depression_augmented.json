@@ -1,0 +1,175 @@
+{
+  "description": "Depression-augmented classifier -- fixed original test set evaluation",
+  "split_methodology": {
+    "step_1": "Reproduced original 930-example split (seed=42) to identify the 140 fixed test examples",
+    "step_2": "Pooled remaining 790 original examples + 40 new depression candidates = 830 train/val pool",
+    "step_3": "Stratified 80/20 split on 830-example pool (seed=42) -> new train + val",
+    "step_4": "Evaluated ONCE on original 140 fixed test examples"
+  },
+  "dataset": {
+    "original": 930,
+    "new_dep_candidates": 40,
+    "trainval_pool": 830,
+    "train": 664,
+    "val": 166,
+    "test": 140,
+    "test_is_fixed_original": true
+  },
+  "model": {
+    "embedding_model": "all-MiniLM-L6-v2",
+    "architecture": "384-64-10 MLP",
+    "frozen_embeddings": true
+  },
+  "hyperparameters": {
+    "max_epochs": 100,
+    "patience": 15,
+    "learning_rate": 0.001,
+    "batch_size": 32,
+    "random_seed": 42,
+    "class_weighted_loss": true
+  },
+  "best_epoch": 37,
+  "stopped_epoch": 52,
+  "val_best_macro_f1": 0.794,
+  "test_metrics_HELD_OUT": {
+    "accuracy": 0.7929,
+    "macro_f1": 0.7905,
+    "weighted_f1": 0.7875,
+    "classification_report": {
+      "anxiety": {
+        "precision": 0.7857142857142857,
+        "recall": 0.7333333333333333,
+        "f1-score": 0.7586206896551724,
+        "support": 15.0
+      },
+      "depression": {
+        "precision": 0.6666666666666666,
+        "recall": 0.4,
+        "f1-score": 0.5,
+        "support": 15.0
+      },
+      "stress": {
+        "precision": 0.7058823529411765,
+        "recall": 0.8,
+        "f1-score": 0.75,
+        "support": 15.0
+      },
+      "sleep": {
+        "precision": 0.875,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9032258064516129,
+        "support": 15.0
+      },
+      "loneliness": {
+        "precision": 0.6842105263157895,
+        "recall": 0.8666666666666667,
+        "f1-score": 0.7647058823529411,
+        "support": 15.0
+      },
+      "self_esteem": {
+        "precision": 0.7333333333333333,
+        "recall": 0.7333333333333333,
+        "f1-score": 0.7333333333333333,
+        "support": 15.0
+      },
+      "grief": {
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1-score": 0.9655172413793104,
+        "support": 15.0
+      },
+      "anger": {
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1-score": 0.8,
+        "support": 15.0
+      },
+      "relationships": {
+        "precision": 0.9285714285714286,
+        "recall": 0.8666666666666667,
+        "f1-score": 0.896551724137931,
+        "support": 15.0
+      },
+      "crisis": {
+        "precision": 0.7142857142857143,
+        "recall": 1.0,
+        "f1-score": 0.8333333333333334,
+        "support": 5.0
+      },
+      "accuracy": 0.7928571428571428,
+      "macro avg": {
+        "precision": 0.7893664307828395,
+        "recall": 0.8066666666666666,
+        "f1-score": 0.7905288010643635,
+        "support": 140.0
+      },
+      "weighted avg": {
+        "precision": 0.7947293391040627,
+        "recall": 0.7928571428571428,
+        "f1-score": 0.7874713344737229,
+        "support": 140.0
+      }
+    }
+  },
+  "depression_metrics": {
+    "precision": 0.6667,
+    "recall": 0.4,
+    "f1": 0.5,
+    "support": 15,
+    "correct_original_test_examples": 6
+  },
+  "crisis_metrics": {
+    "precision": 0.7143,
+    "recall": 1.0,
+    "f1": 0.8333
+  },
+  "comparison_vs_expanded_baseline": {
+    "baseline_acc": 0.8071,
+    "new_acc": 0.7929,
+    "baseline_mf1": 0.8128,
+    "new_mf1": 0.7905,
+    "baseline_wf1": 0.7994,
+    "new_wf1": 0.7875,
+    "baseline_dep_f1": 0.4167,
+    "new_dep_f1": 0.5,
+    "acc_delta_pp": -1.42,
+    "mf1_delta_pp": -2.23,
+    "wf1_delta_pp": -1.19,
+    "dep_f1_delta_pp": 8.33
+  },
+  "regression_check": {
+    "anxiety": {
+      "prev_f1": 0.7333,
+      "new_f1": 0.7586,
+      "delta_pp": 2.53,
+      "regressed": false
+    },
+    "stress": {
+      "prev_f1": 0.7742,
+      "new_f1": 0.75,
+      "delta_pp": -2.42,
+      "regressed": true
+    },
+    "loneliness": {
+      "prev_f1": 0.8235,
+      "new_f1": 0.7647,
+      "delta_pp": -5.88,
+      "regressed": true
+    },
+    "self_esteem": {
+      "prev_f1": 0.7742,
+      "new_f1": 0.7333,
+      "delta_pp": -4.09,
+      "regressed": true
+    },
+    "sleep": {
+      "prev_f1": 0.9032,
+      "new_f1": 0.9032,
+      "delta_pp": 0.0,
+      "regressed": false
+    }
+  },
+  "any_regression": true,
+  "decision": "PARTIAL_IMPROVEMENT_FINE_TUNING_RECOMMENDED",
+  "decision_explanation": "Depression F1 improved by +8.33 pp to 50.00%, but remains below the 65% threshold. Targeted data augmentation helped partially. Recommend proceeding to controlled transformer fine-tuning."
+}
