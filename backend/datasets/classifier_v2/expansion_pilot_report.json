@@ -1,0 +1,31 @@
+{
+  "seed_counts": {
+    "anxiety": 15,
+    "depression": 15
+  },
+  "candidates_generated": {
+    "anxiety": 32,
+    "depression": 32
+  },
+  "exact_duplicates_removed": 1,
+  "near_duplicates_flagged": 2,
+  "accepted_candidates": 60,
+  "rejected_candidates": 1,
+  "review_queue_count": 3,
+  "category_distribution": {
+    "anxiety": 30,
+    "depression": 30
+  },
+  "provenance": {
+    "synthetic_pilot": 60,
+    "synthetic_pilot_control": 0
+  },
+  "quality_notes": [
+    "Validated against 265-record unique seed corpus without modifying seed data.",
+    "Exact deduplication caught 1 exact duplicate(s) matching seed records.",
+    "Near-duplicate TF-IDF/Jaccard similarity screening flagged 2 candidate(s) above threshold.",
+    "Borderline / flagged cases (3) isolated to expansion_pilot_review.json for human audit.",
+    "All accepted candidates (60 total: 30 anxiety, 30 depression) maintain distinct lived contexts and zero crisis leakage.",
+    "No models retrained; candidates preserved in isolated datasets/classifier_v2 schema."
+  ]
+}

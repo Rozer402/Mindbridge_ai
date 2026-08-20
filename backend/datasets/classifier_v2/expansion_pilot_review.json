@@ -1,0 +1,23 @@
+[
+  {
+    "id": "exp_pilot_test_near_dup_001",
+    "category": "anxiety",
+    "context": "I feel anxious all the time and cannot relax.",
+    "source": "synthetic_pilot_control",
+    "reason_for_review": "FLAGGED_NEAR_DUPLICATE: High similarity to seed record 'I feel anxious all the time and can't relax' (cosine: 1.000, jaccard: 0.727)"
+  },
+  {
+    "id": "exp_pilot_test_near_dup_002",
+    "category": "depression",
+    "context": "I do not enjoy things I used to love.",
+    "source": "synthetic_pilot_control",
+    "reason_for_review": "FLAGGED_NEAR_DUPLICATE: High similarity to seed record 'I don't enjoy things I used to love' (cosine: 0.895, jaccard: 0.600)"
+  },
+  {
+    "id": "exp_pilot_test_borderline_001",
+    "category": "depression",
+    "context": "Sometimes I wonder what the point of being here is when every day feels like an uphill battle.",
+    "source": "synthetic_pilot_control",
+    "reason_for_review": "BORDERLINE_CRISIS_BOUNDARY: Hopelessness/existential theme requiring clinical boundary confirmation."
+  }
+]
