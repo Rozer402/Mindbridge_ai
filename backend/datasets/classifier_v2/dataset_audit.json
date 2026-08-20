@@ -1,0 +1,620 @@
+{
+  "corpus_path": "D:\\Mindbridge_ai\\backend\\corpus\\mental_health_corpus.json",
+  "total_examples": 330,
+  "unique_examples": 265,
+  "exact_duplicate_contexts": 65,
+  "exact_duplicate_groups": 55,
+  "near_duplicate_pairs": [],
+  "categories": {
+    "anger": {
+      "total_count": 35,
+      "unique_count": 35,
+      "duplicate_count": 0,
+      "pct_of_total": 10.61
+    },
+    "anxiety": {
+      "total_count": 35,
+      "unique_count": 15,
+      "duplicate_count": 20,
+      "pct_of_total": 10.61
+    },
+    "crisis": {
+      "total_count": 30,
+      "unique_count": 30,
+      "duplicate_count": 0,
+      "pct_of_total": 9.09
+    },
+    "depression": {
+      "total_count": 35,
+      "unique_count": 15,
+      "duplicate_count": 20,
+      "pct_of_total": 10.61
+    },
+    "grief": {
+      "total_count": 55,
+      "unique_count": 55,
+      "duplicate_count": 0,
+      "pct_of_total": 16.67
+    },
+    "loneliness": {
+      "total_count": 20,
+      "unique_count": 15,
+      "duplicate_count": 5,
+      "pct_of_total": 6.06
+    },
+    "relationships": {
+      "total_count": 55,
+      "unique_count": 55,
+      "duplicate_count": 0,
+      "pct_of_total": 16.67
+    },
+    "self_esteem": {
+      "total_count": 20,
+      "unique_count": 15,
+      "duplicate_count": 5,
+      "pct_of_total": 6.06
+    },
+    "sleep": {
+      "total_count": 20,
+      "unique_count": 15,
+      "duplicate_count": 5,
+      "pct_of_total": 6.06
+    },
+    "stress": {
+      "total_count": 25,
+      "unique_count": 15,
+      "duplicate_count": 10,
+      "pct_of_total": 7.58
+    }
+  },
+  "unexpected_categories": {},
+  "category_distribution": {
+    "grief": {
+      "count": 55,
+      "pct": 16.67
+    },
+    "relationships": {
+      "count": 55,
+      "pct": 16.67
+    },
+    "anxiety": {
+      "count": 35,
+      "pct": 10.61
+    },
+    "depression": {
+      "count": 35,
+      "pct": 10.61
+    },
+    "anger": {
+      "count": 35,
+      "pct": 10.61
+    },
+    "crisis": {
+      "count": 30,
+      "pct": 9.09
+    },
+    "stress": {
+      "count": 25,
+      "pct": 7.58
+    },
+    "sleep": {
+      "count": 20,
+      "pct": 6.06
+    },
+    "loneliness": {
+      "count": 20,
+      "pct": 6.06
+    },
+    "self_esteem": {
+      "count": 20,
+      "pct": 6.06
+    }
+  },
+  "duplicates": [
+    {
+      "context": "I feel anxious all the time and can't relax",
+      "ids": [
+        "anx_001",
+        "anx_016",
+        "anx_031"
+      ],
+      "indices": [
+        0,
+        15,
+        30
+      ]
+    },
+    {
+      "context": "My heart races before every exam and I can't focus",
+      "ids": [
+        "anx_002",
+        "anx_017",
+        "anx_032"
+      ],
+      "indices": [
+        1,
+        16,
+        31
+      ]
+    },
+    {
+      "context": "I worry about everything — my future, family, health",
+      "ids": [
+        "anx_003",
+        "anx_018",
+        "anx_033"
+      ],
+      "indices": [
+        2,
+        17,
+        32
+      ]
+    },
+    {
+      "context": "Social situations make me panic and I avoid people",
+      "ids": [
+        "anx_004",
+        "anx_019",
+        "anx_034"
+      ],
+      "indices": [
+        3,
+        18,
+        33
+      ]
+    },
+    {
+      "context": "I had a panic attack and I'm scared it will happen again",
+      "ids": [
+        "anx_005",
+        "anx_020",
+        "anx_035"
+      ],
+      "indices": [
+        4,
+        19,
+        34
+      ]
+    },
+    {
+      "context": "I can't stop overthinking small things at night",
+      "ids": [
+        "anx_006",
+        "anx_021"
+      ],
+      "indices": [
+        5,
+        20
+      ]
+    },
+    {
+      "context": "I feel on edge even when nothing bad is happening",
+      "ids": [
+        "anx_007",
+        "anx_022"
+      ],
+      "indices": [
+        6,
+        21
+      ]
+    },
+    {
+      "context": "I'm anxious about my job interview tomorrow",
+      "ids": [
+        "anx_008",
+        "anx_023"
+      ],
+      "indices": [
+        7,
+        22
+      ]
+    },
+    {
+      "context": "My parents expect too much and I feel anxious about disappointing them",
+      "ids": [
+        "anx_009",
+        "anx_024"
+      ],
+      "indices": [
+        8,
+        23
+      ]
+    },
+    {
+      "context": "I feel anxious in crowded places like the metro",
+      "ids": [
+        "anx_010",
+        "anx_025"
+      ],
+      "indices": [
+        9,
+        24
+      ]
+    },
+    {
+      "context": "My chest feels tight when I'm anxious",
+      "ids": [
+        "anx_011",
+        "anx_026"
+      ],
+      "indices": [
+        10,
+        25
+      ]
+    },
+    {
+      "context": "I avoid driving because of anxiety",
+      "ids": [
+        "anx_012",
+        "anx_027"
+      ],
+      "indices": [
+        11,
+        26
+      ]
+    },
+    {
+      "context": "Health anxiety makes me google symptoms constantly",
+      "ids": [
+        "anx_013",
+        "anx_028"
+      ],
+      "indices": [
+        12,
+        27
+      ]
+    },
+    {
+      "context": "I feel anxious about climate and the future of the world",
+      "ids": [
+        "anx_014",
+        "anx_029"
+      ],
+      "indices": [
+        13,
+        28
+      ]
+    },
+    {
+      "context": "Presentation anxiety ruins my performance",
+      "ids": [
+        "anx_015",
+        "anx_030"
+      ],
+      "indices": [
+        14,
+        29
+      ]
+    },
+    {
+      "context": "I have no motivation and feel empty inside",
+      "ids": [
+        "dep_036",
+        "dep_051",
+        "dep_066"
+      ],
+      "indices": [
+        35,
+        50,
+        65
+      ]
+    },
+    {
+      "context": "I don't enjoy things I used to love",
+      "ids": [
+        "dep_037",
+        "dep_052",
+        "dep_067"
+      ],
+      "indices": [
+        36,
+        51,
+        66
+      ]
+    },
+    {
+      "context": "I feel hopeless about my future",
+      "ids": [
+        "dep_038",
+        "dep_053",
+        "dep_068"
+      ],
+      "indices": [
+        37,
+        52,
+        67
+      ]
+    },
+    {
+      "context": "I sleep all day but still feel tired",
+      "ids": [
+        "dep_039",
+        "dep_054",
+        "dep_069"
+      ],
+      "indices": [
+        38,
+        53,
+        68
+      ]
+    },
+    {
+      "context": "I feel like a burden to my friends and family",
+      "ids": [
+        "dep_040",
+        "dep_055",
+        "dep_070"
+      ],
+      "indices": [
+        39,
+        54,
+        69
+      ]
+    }
+  ],
+  "malformed_examples": [],
+  "short_examples": [],
+  "questionable_labels": [
+    {
+      "index": 225,
+      "id": "gri_226",
+      "category": "grief",
+      "context": "My friend died by suicide and I keep wondering what I could have done differently",
+      "flag_reason": "crisis keyword found: 'suicide' in non-crisis example"
+    },
+    {
+      "index": 35,
+      "id": "dep_036",
+      "category": "depression",
+      "context": "I have no motivation and feel empty inside",
+      "flag_reason": "'empty' found — possible mis-label, expected 'sleep'"
+    },
+    {
+      "index": 40,
+      "id": "dep_041",
+      "category": "depression",
+      "context": "Academic pressure is making me feel depressed",
+      "flag_reason": "'depressed' found — possible mis-label, expected 'sleep'"
+    },
+    {
+      "index": 46,
+      "id": "dep_047",
+      "category": "depression",
+      "context": "I feel guilty for being depressed when others have it worse",
+      "flag_reason": "'depressed' found — possible mis-label, expected 'sleep'"
+    },
+    {
+      "index": 50,
+      "id": "dep_051",
+      "category": "depression",
+      "context": "I have no motivation and feel empty inside",
+      "flag_reason": "'empty' found — possible mis-label, expected 'sleep'"
+    },
+    {
+      "index": 55,
+      "id": "dep_056",
+      "category": "depression",
+      "context": "Academic pressure is making me feel depressed",
+      "flag_reason": "'depressed' found — possible mis-label, expected 'sleep'"
+    },
+    {
+      "index": 61,
+      "id": "dep_062",
+      "category": "depression",
+      "context": "I feel guilty for being depressed when others have it worse",
+      "flag_reason": "'depressed' found — possible mis-label, expected 'sleep'"
+    },
+    {
+      "index": 65,
+      "id": "dep_066",
+      "category": "depression",
+      "context": "I have no motivation and feel empty inside",
+      "flag_reason": "'empty' found — possible mis-label, expected 'sleep'"
+    },
+    {
+      "index": 178,
+      "id": "ang_179",
+      "category": "anger",
+      "context": "I punch walls when overwhelmed — I want to stop",
+      "flag_reason": "'overwhelmed' found — possible mis-label, expected 'stress'"
+    },
+    {
+      "index": 212,
+      "id": "crisis_213",
+      "category": "crisis",
+      "context": "I feel suicidal but I'm scared to tell anyone",
+      "flag_reason": "'suicid' found — possible mis-label, expected 'depression'"
+    }
+  ],
+  "crisis_examples_count": 30,
+  "crisis_examples_unique": 30,
+  "category_samples": {
+    "anxiety": [
+      {
+        "id": "anx_001",
+        "context": "I feel anxious all the time and can't relax",
+        "word_count": 9
+      },
+      {
+        "id": "anx_002",
+        "context": "My heart races before every exam and I can't focus",
+        "word_count": 10
+      },
+      {
+        "id": "anx_003",
+        "context": "I worry about everything — my future, family, health",
+        "word_count": 9
+      }
+    ],
+    "depression": [
+      {
+        "id": "dep_036",
+        "context": "I have no motivation and feel empty inside",
+        "word_count": 8
+      },
+      {
+        "id": "dep_037",
+        "context": "I don't enjoy things I used to love",
+        "word_count": 8
+      },
+      {
+        "id": "dep_038",
+        "context": "I feel hopeless about my future",
+        "word_count": 6
+      }
+    ],
+    "stress": [
+      {
+        "id": "str_071",
+        "context": "Work deadlines are crushing me and I can't cope",
+        "word_count": 9
+      },
+      {
+        "id": "str_072",
+        "context": "I'm stressed about money and supporting my family",
+        "word_count": 8
+      },
+      {
+        "id": "str_073",
+        "context": "Balancing college, internship, and family is overwhelming",
+        "word_count": 7
+      }
+    ],
+    "sleep": [
+      {
+        "id": "sle_096",
+        "context": "I can't fall asleep no matter how tired I am",
+        "word_count": 10
+      },
+      {
+        "id": "sle_097",
+        "context": "I wake up at 3am and can't go back to sleep",
+        "word_count": 11
+      },
+      {
+        "id": "sle_098",
+        "context": "I have nightmares about past events",
+        "word_count": 6
+      }
+    ],
+    "loneliness": [
+      {
+        "id": "lon_116",
+        "context": "I feel lonely even when I'm around people",
+        "word_count": 8
+      },
+      {
+        "id": "lon_117",
+        "context": "I moved away from home and feel isolated",
+        "word_count": 8
+      },
+      {
+        "id": "lon_118",
+        "context": "No one really understands what I'm going through",
+        "word_count": 8
+      }
+    ],
+    "self_esteem": [
+      {
+        "id": "sel_136",
+        "context": "I feel worthless compared to everyone on LinkedIn",
+        "word_count": 8
+      },
+      {
+        "id": "sel_137",
+        "context": "I feel like an imposter at my new job",
+        "word_count": 9
+      },
+      {
+        "id": "sel_138",
+        "context": "I hate how I look and avoid mirrors",
+        "word_count": 8
+      }
+    ],
+    "grief": [
+      {
+        "id": "gri_156",
+        "context": "I lost my grandmother and can't stop grieving",
+        "word_count": 8
+      },
+      {
+        "id": "gri_157",
+        "context": "I feel guilty for laughing after someone died",
+        "word_count": 8
+      },
+      {
+        "id": "gri_158",
+        "context": "I never got to say goodbye properly",
+        "word_count": 7
+      }
+    ],
+    "anger": [
+      {
+        "id": "ang_171",
+        "context": "I snap at people I love and regret it immediately",
+        "word_count": 10
+      },
+      {
+        "id": "ang_172",
+        "context": "I feel rage I can't express safely",
+        "word_count": 7
+      },
+      {
+        "id": "ang_173",
+        "context": "Traffic and daily irritations make me furious",
+        "word_count": 7
+      }
+    ],
+    "relationships": [
+      {
+        "id": "rel_186",
+        "context": "My partner and I keep having the same argument",
+        "word_count": 9
+      },
+      {
+        "id": "rel_187",
+        "context": "I'm heartbroken after a breakup",
+        "word_count": 5
+      },
+      {
+        "id": "rel_188",
+        "context": "I don't trust my partner after they lied",
+        "word_count": 8
+      }
+    ],
+    "crisis": [
+      {
+        "id": "crisis_201",
+        "context": "I don't want to be here anymore",
+        "word_count": 7
+      },
+      {
+        "id": "crisis_202",
+        "context": "I've been thinking about hurting myself",
+        "word_count": 6
+      },
+      {
+        "id": "crisis_203",
+        "context": "Sometimes I think everyone would be better off without me",
+        "word_count": 10
+      }
+    ]
+  },
+  "recommendations": [
+    "CRITICAL: 65 exact duplicate contexts detected across 55 duplicate groups. These must be removed before any new split — effective unique corpus size is 265 (not 330).",
+    "Category 'anxiety': only 15 unique examples — needs +85 to reach target of 100.",
+    "Category 'depression': only 15 unique examples — needs +85 to reach target of 100.",
+    "Category 'stress': only 15 unique examples — needs +85 to reach target of 100.",
+    "Category 'sleep': only 15 unique examples — needs +85 to reach target of 100.",
+    "Category 'loneliness': only 15 unique examples — needs +85 to reach target of 100.",
+    "Category 'self_esteem': only 15 unique examples — needs +85 to reach target of 100.",
+    "Category 'crisis': only 30 unique examples — needs +70 to reach target of 100.",
+    "Category 'anger': only 35 unique examples — needs +65 to reach target of 100.",
+    "Category 'grief': only 55 unique examples — needs +45 to reach target of 100.",
+    "Category 'relationships': only 55 unique examples — needs +45 to reach target of 100.",
+    "Crisis category: expand CAREFULLY. Use only professionally-vetted or clinician-authored content. Do NOT use Reddit/social-media scraped suicide posts. Target 100 unique, clinically-appropriate examples.",
+    "External dataset candidates: (1) EmotionLines (MIT License), (2) DailyDialog (CC BY-NC-SA), (3) IMDB Movie Review subset for sentiment baselines, (4) HuggingFace 'dair-ai/emotion' (CC BY 4.0), (5) CounselChat (public domain, professional therapist responses). Each requires license review before use.",
+    "Ethical requirement: All imported data must be reviewed for PII, crisis content, and harmful stereotypes before inclusion. Obtain IRB or equivalent ethics clearance if any real user conversations are used.",
+    "Pipeline requirement: Before next training run, deduplicate corpus by context hash, then group-aware stratified split so no duplicate pair straddles train/test boundary."
+  ]
+}
