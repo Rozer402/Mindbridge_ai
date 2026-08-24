@@ -34,8 +34,27 @@ export default function RegisterPage() {
       setTokens(res.data.access_token, res.data.refresh_token);
       localStorage.setItem("user", JSON.stringify(res.data.user));
       router.push("/dashboard");
-    } catch {
-      setError("root", { message: "Registration failed. Email may already be in use." });
+    } catch (err: unknown) {
+      // Extract the actual error from the API response
+      const axiosErr = err as { response?: { status?: number; data?: { detail?: string } }; request?: unknown };
+      const status = axiosErr?.response?.status;
+      const detail = axiosErr?.response?.data?.detail;
+
+      let message: string;
+      if (status === 409) {
+        message = detail ?? "Email already registered. Please sign in instead.";
+      } else if (status === 503) {
+        message = "Service temporarily unavailable. Please try again in a moment.";
+      } else if (status === 422) {
+        message = "Invalid registration data. Please check your inputs.";
+      } else if (detail) {
+        message = detail;
+      } else if (axiosErr?.request && !axiosErr?.response) {
+        message = "Unable to reach the server. Check your connection.";
+      } else {
+        message = "Registration failed. Please try again.";
+      }
+      setError("root", { message });
     }
   };
 

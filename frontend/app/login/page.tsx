@@ -33,8 +33,24 @@ export default function LoginPage() {
       setTokens(res.data.access_token, res.data.refresh_token);
       localStorage.setItem("user", JSON.stringify(res.data.user));
       router.push("/dashboard");
-    } catch {
-      setError("root", { message: "Invalid email or password" });
+    } catch (err: unknown) {
+      const axiosErr = err as { response?: { status?: number; data?: { detail?: string } }; request?: unknown };
+      const status = axiosErr?.response?.status;
+      const detail = axiosErr?.response?.data?.detail;
+
+      let message: string;
+      if (status === 401 || status === 403) {
+        message = detail ?? "Invalid email or password.";
+      } else if (status === 503) {
+        message = "Service temporarily unavailable. Please try again in a moment.";
+      } else if (detail) {
+        message = detail;
+      } else if (axiosErr?.request && !axiosErr?.response) {
+        message = "Unable to reach the server. Check your connection.";
+      } else {
+        message = "Login failed. Please try again.";
+      }
+      setError("root", { message });
     }
   };
 

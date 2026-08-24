@@ -1,10 +1,18 @@
 """
 AI Service — Main Orchestrator
 ===============================
-Implements the full pipeline from the IEEE ICDSBS 2025 paper:
+Implements the full pipeline:
   1. Sanitise → 2. Embed → 3. Relevance check → 4. Crisis detection
-  → 5. Few-shot retrieval → 6. Build Gemini history (with memory)
-  → 7. Generate → 8. Store to memory → 9. Return enriched payload
+  → 5. Few-shot retrieval → 6. Local response engine
+  → 7. Store to memory → 8. Return enriched payload
+
+Response generation
+-------------------
+The primary response engine is LocalResponseEngine (response_engine.py),
+which operates 100% offline — no external API calls, no Gemini, no LLM.
+Gemini integration is retained as *dead code* for reference only and is
+never called during normal operation.  It can be safely removed in a
+future cleanup pass.
 
 New in this version
 -------------------
@@ -25,7 +33,10 @@ from __future__ import annotations
 
 import logging
 
-import google.generativeai as genai
+# NOTE: google.generativeai is imported lazily only inside _initialize_gemini()
+# so that the application can start without the package throwing a FutureWarning
+# and without requiring GEMINI_API_KEY at startup. The Gemini path is fully
+# deprecated and is never called during normal chat operation.
 
 from .embedder import embedder
 from .crisis_service import is_crisis_message, CRISIS_RESPONSE
@@ -36,11 +47,16 @@ from .classifier_service import (
     MIN_WORDS_FOR_CLASSIFIER_TRUST,
 )
 from .memory_service import memory_service, HISTORY_FOR_LLM
+from .response_engine import generate_local_response
 from app.config import settings
 
 logger = logging.getLogger(__name__)
 
-# ── System Prompt ─────────────────────────────────────────────────────────────
+# ── Deprecated Gemini constants (kept for reference, unused in production) ─────
+# These constants powered the Gemini-based generation path.  They are not
+# referenced anywhere in the live pipeline; retained only so the git history
+# remains traceable and a future opt-in Gemini mode can refer back to them.
+
 SYSTEM_PROMPT = """You are MindBridge, a compassionate AI mental health companion. Your role is to provide empathetic, supportive, non-judgmental responses to people dealing with mental health challenges.
 
 Core principles:
@@ -60,7 +76,6 @@ Topic steering & Context:
 - If the user asks something completely off-topic (like coding, math, or random trivia), respond politely but gently steer the conversation back to their emotional state or wellbeing. Do not abruptly reject them.
 - You are NOT a replacement for therapy. You are a first point of empathetic support."""
 
-# ── Static few-shot seed examples (always injected, model never changes them) ─
 STATIC_EXAMPLES = [
     {
         "user": "I feel overwhelmed and don't know what to do.",
@@ -88,44 +103,30 @@ STATIC_EXAMPLES = [
     },
 ]
 
-# ── Static system prompt prefix (built once — never rebuilt per request) ─────
-# The static examples are folded in here at module load time.
-# The dynamic few-shot section (retrieved per request) is appended per call.
-_STATIC_PROMPT_PREFIX: str = SYSTEM_PROMPT + "\n\nHere are some examples of how you should respond:\n"
-_STATIC_PROMPT_PREFIX += "\nUser: I feel overwhelmed and don't know what to do.\nMindBridge: That sounds really exhausting — feeling overwhelmed takes so much out of you, and I can hear how heavy this feels right now. You don't have to figure everything out at once. Can you tell me what's weighing on you the most right now?\n"
-_STATIC_PROMPT_PREFIX += "\nUser: I've been anxious about everything lately.\nMindBridge: Anxiety can be so consuming, especially when it feels like it's everywhere at once — like your mind won't let you rest. You're not alone in feeling this way. What situation feels most pressing or difficult for you today?\n"
-_STATIC_PROMPT_PREFIX += "\nUser: I feel like no one understands me.\nMindBridge: That feeling of being misunderstood can be really lonely and painful. You deserve to be heard and seen for who you truly are. Can you tell me more about what's been happening that's made you feel this way?\n"
+_STATIC_PROMPT_PREFIX: str = ""  # retained for reference; not used in production
 
 # ── Crisis detection tuning constants ─────────────────────────────────────────
-# Minimum number of words a message must contain before we trust the
-# CLASSIFIER's crisis prediction.  Keyword & embedding checks always run
-# regardless of message length — they are the authoritative safety net.
 CRISIS_MIN_WORD_COUNT = 5
-
-# Maximum MC Dropout uncertainty allowed for the classifier crisis flag to count.
-# High uncertainty means the model is "guessing" — don't penalise the user for it.
 CRISIS_MAX_UNCERTAINTY = 0.04
 
 
-# ── Initialisation ────────────────────────────────────────────────────────────
+# ── Deprecated Gemini initialisation (never called during normal operation) ────
 
-# Cached Gemini model — constructed once at startup without a system_instruction
-# so the same object can serve all requests. The system prompt is injected as
-# the first history turn instead (see Step 6 below).
-_gemini_model: genai.GenerativeModel | None = None
+# The cached Gemini model object.  Always None in the current production build.
+_gemini_model = None  # type: ignore[assignment]
 
 
 def _initialize_gemini() -> None:
-    """Configure Gemini API and cache the model object. Called once at startup."""
-    global _gemini_model
-    if settings.GEMINI_API_KEY:
-        genai.configure(api_key=settings.GEMINI_API_KEY)
-        _gemini_model = genai.GenerativeModel("gemini-2.5-flash")
-        logger.info("[AI Service] Gemini API configured and model cached.")
-    else:
-        logger.warning(
-            "[AI Service] No GEMINI_API_KEY found. AI responses will use fallback."
-        )
+    """DEPRECATED — Gemini is no longer used as the primary response generator.
+
+    This function is retained so that external scripts (e.g.
+    evaluate_generator_baseline.py) that import it do not crash.  It is NOT
+    called during the FastAPI startup lifecycle.
+    """
+    logger.info(
+        "[AI Service] _initialize_gemini() called but Gemini is no longer the "
+        "primary generator.  The local response engine is active."
+    )
 
 
 # ── Crisis guard ──────────────────────────────────────────────────────────────
@@ -190,8 +191,6 @@ async def process_message(
     }
     """
     # ── Step 1: Sanitise ──────────────────────────────────────────────────────
-    # The schema validator already strips and caps at 1000 chars.
-    # We re-strip here defensively for calls that bypass the REST layer (e.g. tests).
     user_message = user_message.strip()[:1000]
     if not user_message:
         return {
@@ -219,13 +218,6 @@ async def process_message(
     classifier_confidence = classifier_result["confidence"]
     classifier_uncertainty = classifier_result["uncertainty"]
 
-    # Short/meta messages ("yes", "I don't know", "what did I say before?")
-    # carry almost no semantic content — the classifier's confidence number
-    # can look deceptively high on these even though it's effectively
-    # guessing. Below MIN_WORDS_FOR_CLASSIFIER_TRUST words, we don't trust
-    # the classifier's category or crisis signal at all, regardless of
-    # confidence, and fall back to the original keyword/embedding/plain
-    # cosine-similarity behavior.
     word_count = len(user_message.split())
     classifier_trusted = word_count >= MIN_WORDS_FOR_CLASSIFIER_TRUST
 
@@ -237,10 +229,7 @@ async def process_message(
     )
 
     # ── Step 4: Crisis detection ──────────────────────────────────────────────
-    #   Layer A — keyword match (authoritative, 100% recall on known phrases)
     keyword_crisis = is_crisis_message(user_message)
-
-    #   Layer B — embedding similarity to corpus crisis vectors
     embedding_crisis = embedder.check_crisis_embedding(query_vec)
 
     final_is_crisis = keyword_crisis or embedding_crisis or classifier_flags_crisis
@@ -274,8 +263,6 @@ async def process_message(
         }
     
     # ── Step 4.5: Suppress confusing classifier output ────────────────────────
-    # If the classifier guessed "crisis" but our guards blocked it (e.g. short word count),
-    # change the predicted category so the frontend/logs don't misleadingly say "Category=crisis".
     if predicted_category == "crisis" and not final_is_crisis:
         predicted_category = "ambiguous"
 
@@ -291,68 +278,26 @@ async def process_message(
     )
     examples = embedder.get_few_shot_examples_by_category(query_vec, category_for_retrieval)
 
-    # ── Step 6: Build Gemini prompt & history ─────────────────────────────────
-
-    # Dynamic portion: only the retrieved few-shot examples change per request.
-    # The static prefix (_STATIC_PROMPT_PREFIX) was built once at module load.
-    dynamic_few_shot = "".join(
-        f"\nUser: {ex['context']}\nMindBridge: {ex['response']}\n"
-        for ex in examples
-        if ex.get("category") != "crisis"
-    )
-    dynamic_system_prompt = _STATIC_PROMPT_PREFIX + dynamic_few_shot
-
-    messages: list[dict] = []
-
-    # 6a — Recent conversation memory (Redis → PostgreSQL fallback)
+    # ── Step 6: Load conversation memory (for context awareness) ─────────────
     redis_history = await memory_service.get_history(session_id, limit=HISTORY_FOR_LLM)
     memory_used = bool(redis_history) or bool(session_history)
 
+    # Build a unified recent-history list for the response engine
     if redis_history:
-        # Redis memory is available — use it (most up-to-date)
-        for msg in redis_history:
-            role = "user" if msg["role"] == "user" else "model"
-            messages.append({"role": role, "parts": [msg["content"]]})
+        recent_history: list[dict] = redis_history
     else:
-        # Fallback to PostgreSQL session history
-        for msg in session_history[-HISTORY_FOR_LLM:]:
-            role = "user" if msg["role"] == "user" else "model"
-            messages.append({"role": role, "parts": [msg["content"]]})
+        recent_history = session_history[-HISTORY_FOR_LLM:] if session_history else []
 
-    # 6b — Current user message (always last)
-    messages.append({"role": "user", "parts": [user_message]})
-
-    # ── Step 7: Generate with Gemini ──────────────────────────────────────────
-    # The system prompt is injected as the first "model" turn so that the
-    # cached _gemini_model object (no system_instruction) can be reused
-    # across all requests, regardless of the dynamic few-shot section.
-    full_messages = [
-        {"role": "user",  "parts": ["[System context — read carefully before responding]"]},
-        {"role": "model", "parts": [dynamic_system_prompt]},
-    ] + messages
-
-    try:
-        if not _gemini_model:
-            raise ValueError("Gemini model not initialized — check GEMINI_API_KEY")
-
-        response = _gemini_model.generate_content(full_messages)
-        ai_text = response.text.strip()
-        if not ai_text:
-            raise ValueError("Gemini returned empty response")
-
-    except Exception as exc:
-        logger.error(f"[AI Service] Gemini error: {exc}")
-        # Graceful degradation — prefer the best corpus example response
-        # Filter out 'crisis' examples so we don't accidentally return the literal string 'CRISIS'
-        safe_examples = [ex for ex in examples if ex.get("category") != "crisis"]
-        if safe_examples:
-            ai_text = safe_examples[0].get("response", "")
-        else:
-            ai_text = (
-                "I hear you, and what you're sharing matters. "
-                "Can you tell me more about what's been on your mind? "
-                "I'm here to listen. 💙"
-            )
+    # ── Step 7: Generate response via local engine (zero external API calls) ──
+    ai_text = generate_local_response(
+        user_message=user_message,
+        predicted_category=predicted_category,
+        classifier_confidence=classifier_confidence,
+        is_relevant=is_relevant,
+        relevance_score=relevance_score,
+        retrieved_examples=examples,
+        session_history=recent_history,
+    )
 
     # ── Step 8: Persist to Redis memory (single pipeline, both messages) ─────
     await memory_service.append_turn(
@@ -367,7 +312,7 @@ async def process_message(
     return {
         "response"              : ai_text,
         "is_crisis"             : False,
-        "is_relevant"           : is_relevant,   # actual check result, not hardcoded True
+        "is_relevant"           : is_relevant,
         "relevance_score"       : relevance_score,
         "few_shot_count"        : len(examples),
         "predicted_category"    : predicted_category,

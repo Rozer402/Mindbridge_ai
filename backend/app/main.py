@@ -12,7 +12,6 @@ from app.api.v1.router import api_router
 from app.ws.chat_ws import router as ws_router
 from app.services.embedder import embedder
 from app.services.classifier_service import classifier_service
-from app.services.ai_service import _initialize_gemini
 from app.services.memory_service import memory_service
 
 logging.basicConfig(
@@ -40,19 +39,13 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         logger.error(f"Failed to initialize classifier: {e}")
 
-    # ── Gemini API ────────────────────────────────────────────────────────────
-    try:
-        _initialize_gemini()
-    except Exception as e:
-        logger.error(f"Failed to initialize Gemini: {e}")
-
     # ── Redis memory (non-fatal — chat still works without memory) ───────────
     try:
         await memory_service.initialize()
     except Exception as e:
         logger.error(f"Failed to initialize MemoryService: {e}")
 
-    logger.info("✅ MindBridge AI ready!")
+    logger.info("✅ MindBridge AI ready! (Local response engine active — no external API required)")
     yield
 
     # ── Shutdown ──────────────────────────────────────────────────────────────

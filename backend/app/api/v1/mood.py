@@ -13,6 +13,8 @@ from app.dependencies import get_current_user
 router = APIRouter(prefix="/mood", tags=["Mood"])
 
 
+@router.post("", response_model=MoodLogResponse, status_code=201, include_in_schema=False)
+@router.post("/", response_model=MoodLogResponse, status_code=201, include_in_schema=False)
 @router.post("/log", response_model=MoodLogResponse, status_code=201)
 async def log_mood(
     data: MoodLogRequest,

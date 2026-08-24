@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings
-from typing import List
+from typing import List, Optional
 
 
 class Settings(BaseSettings):
@@ -7,13 +7,18 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "postgresql+asyncpg://postgres:password@localhost:5432/mindbridge"
 
     # ── JWT Auth ──────────────────────────────────────────────────────────────
-    JWT_SECRET_KEY: str  # No default — must be set in .env / environment
+    # In production set a strong random value in .env.
+    # The fallback here is ONLY for local development / CI where .env may be absent.
+    JWT_SECRET_KEY: str = "mindbridge-local-dev-secret-change-in-production"
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 30
 
-    # ── AI (Gemini) ───────────────────────────────────────────────────────────
-    GEMINI_API_KEY: str  # No default — must be set in .env / environment
+    # ── AI (Gemini) — OPTIONAL ────────────────────────────────────────────────
+    # The local response engine (response_engine.py) is the primary generator.
+    # Set GEMINI_API_KEY only if you want to enable Gemini as an optional
+    # enhancement; the application runs fully without it.
+    GEMINI_API_KEY: Optional[str] = None
 
     # ── Redis (conversation memory) ───────────────────────────────────────────
     # docker-compose adds Redis on port 6379 by default.

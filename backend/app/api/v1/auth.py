@@ -1,7 +1,9 @@
 import uuid
+import logging
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
+from sqlalchemy.exc import OperationalError, SQLAlchemyError
 
 from app.database import get_db
 from app.models.user import User
@@ -9,54 +11,86 @@ from app.schemas.auth import RegisterRequest, LoginRequest, RefreshRequest, Toke
 from app.services.auth_service import hash_password, verify_password, create_access_token, create_refresh_token, decode_token
 from jose import JWTError
 
+logger = logging.getLogger(__name__)
+
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 
 @router.post("/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
 async def register(data: RegisterRequest, db: AsyncSession = Depends(get_db)):
-    # Check email not taken
-    existing = await db.execute(select(User).where(User.email == data.email))
-    if existing.scalar_one_or_none():
-        raise HTTPException(status_code=409, detail="Email already registered")
+    try:
+        # Check email not taken
+        existing = await db.execute(select(User).where(User.email == data.email))
+        if existing.scalar_one_or_none():
+            raise HTTPException(status_code=409, detail="Email already registered")
 
-    user = User(
-        email=data.email,
-        hashed_password=hash_password(data.password),
-        full_name=data.full_name,
-    )
-    db.add(user)
-    await db.flush()
-    await db.refresh(user)
+        user = User(
+            email=data.email,
+            hashed_password=hash_password(data.password),
+            full_name=data.full_name,
+        )
+        db.add(user)
+        await db.flush()
+        await db.refresh(user)
 
-    access_token = create_access_token({"sub": str(user.id)})
-    refresh_token = create_refresh_token({"sub": str(user.id)})
+        access_token = create_access_token({"sub": str(user.id)})
+        refresh_token = create_refresh_token({"sub": str(user.id)})
 
-    return TokenResponse(
-        access_token=access_token,
-        refresh_token=refresh_token,
-        user=UserResponse.model_validate(user),
-    )
+        return TokenResponse(
+            access_token=access_token,
+            refresh_token=refresh_token,
+            user=UserResponse.model_validate(user),
+        )
+    except HTTPException:
+        raise
+    except (OperationalError, SQLAlchemyError, OSError) as exc:
+        logger.error("DB unavailable during register: %s", exc)
+        raise HTTPException(
+            status_code=503,
+            detail="Database service is temporarily unavailable. Please try again shortly.",
+        )
+    except Exception as exc:
+        logger.error("Unexpected error during register: %s", exc)
+        raise HTTPException(
+            status_code=503,
+            detail="Database service is temporarily unavailable. Please try again shortly.",
+        )
 
 
 @router.post("/login", response_model=TokenResponse)
 async def login(data: LoginRequest, db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(User).where(User.email == data.email))
-    user = result.scalar_one_or_none()
+    try:
+        result = await db.execute(select(User).where(User.email == data.email))
+        user = result.scalar_one_or_none()
 
-    if not user or not verify_password(data.password, user.hashed_password):
-        raise HTTPException(status_code=401, detail="Invalid email or password")
+        if not user or not verify_password(data.password, user.hashed_password):
+            raise HTTPException(status_code=401, detail="Invalid email or password")
 
-    if not user.is_active:
-        raise HTTPException(status_code=403, detail="Account is deactivated")
+        if not user.is_active:
+            raise HTTPException(status_code=403, detail="Account is deactivated")
 
-    access_token = create_access_token({"sub": str(user.id)})
-    refresh_token = create_refresh_token({"sub": str(user.id)})
+        access_token = create_access_token({"sub": str(user.id)})
+        refresh_token = create_refresh_token({"sub": str(user.id)})
 
-    return TokenResponse(
-        access_token=access_token,
-        refresh_token=refresh_token,
-        user=UserResponse.model_validate(user),
-    )
+        return TokenResponse(
+            access_token=access_token,
+            refresh_token=refresh_token,
+            user=UserResponse.model_validate(user),
+        )
+    except HTTPException:
+        raise
+    except (OperationalError, SQLAlchemyError, OSError) as exc:
+        logger.error("DB unavailable during login: %s", exc)
+        raise HTTPException(
+            status_code=503,
+            detail="Database service is temporarily unavailable. Please try again shortly.",
+        )
+    except Exception as exc:
+        logger.error("Unexpected error during login: %s", exc)
+        raise HTTPException(
+            status_code=503,
+            detail="Database service is temporarily unavailable. Please try again shortly.",
+        )
 
 
 @router.post("/refresh")
