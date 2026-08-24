@@ -72,7 +72,7 @@ Every call to `POST /api/v1/chat/message` runs the following pipeline inside `ai
 ### Step 3 — Relevance Gate
 - Cosine similarity against all corpus embeddings.
 - Threshold: **0.25** (lowered from the paper's 0.4 — short phrases score lower against longer corpus text).
-- Off-topic? The LLM still responds, but gently steers back to wellbeing topics.
+- Off-topic? The local response engine still responds, but gently steers back to wellbeing topics.
 
 ### Step 3.5 — Classifier
 - Run `MentalHealthClassifier.predict_with_confidence()` with **20 MC Dropout passes**.
@@ -129,10 +129,10 @@ Write (append_turn):
   (all 4 commands in a single pipeline — atomic)
 
 Read (get_history):
-  LRANGE key -12 -1   ← last 12 messages (6 turns for LLM)
+  LRANGE key -12 -1   ← last 12 messages (6 turns for context)
 ```
 
-**Fallback**: When Redis is unavailable (`_available = False`), `get_history()` returns `[]`. The chat API falls back to the PostgreSQL history loaded at request start. The LLM still responds with context; only the Redis rolling window is lost.
+**Fallback**: When Redis is unavailable (`_available = False`), `get_history()` returns `[]`. The chat API falls back to the PostgreSQL history loaded at request start. The response engine still responds with context; only the Redis rolling window is lost.
 
 **Recovery**: On `ping()` success, `_available` is reset to `True` automatically.
 

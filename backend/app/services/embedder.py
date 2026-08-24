@@ -32,12 +32,17 @@ class MentalHealthEmbedder:
 
     def initialize(self):
         """Load the sentence transformer model. Called once at startup."""
+        if self.model is not None:
+            return
         logger.info(f"[Embedder] Loading model: {self.MODEL_NAME}")
         self.model = SentenceTransformer(self.MODEL_NAME)
         logger.info("[Embedder] Model loaded successfully.")
 
     def load_corpus(self, corpus_path: str):
         """Load corpus JSON and pre-compute all embeddings at startup."""
+        if self._loaded and self.corpus_embeddings is not None and len(self.corpus_data) > 0:
+            return
+
         path = Path(corpus_path)
         if not path.exists():
             logger.warning(f"[Embedder] Corpus not found at {corpus_path}. Operating without corpus.")

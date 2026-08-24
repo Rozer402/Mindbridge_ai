@@ -18,7 +18,8 @@ def run_evaluation():
     print("\nInitializing Embedder & Loading Corpus...")
     start_time = time.time()
     embedder.initialize()
-    embedder.load_corpus(settings.CORPUS_PATH)
+    corpus_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'backend', 'corpus', 'mental_health_corpus.json'))
+    embedder.load_corpus(corpus_path if os.path.exists(corpus_path) else settings.CORPUS_PATH)
     print(f"Setup complete in {time.time() - start_time:.2f}s")
 
     # ---------------------------------------------------------

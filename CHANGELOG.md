@@ -7,6 +7,17 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.1.0] — 2026-08-24
+
+### Changed
+- **Removed external LLM dependency**: Completely eliminated Google Gemini API requirement and all external AI generation calls from the runtime pipeline.
+- **Local Response Engine (`response_engine.py`)**: Implemented a 100% offline, retrieval-grounded empathetic response engine providing structured acknowledgement, reflection, practical guidance, and follow-up across 9 mental health categories plus conversational intents.
+- **Zero API Key Requirement**: Removed `GEMINI_API_KEY` requirement from startup and environment configuration.
+- **Robust Auth Error Handling**: Improved registration and login flows with explicit HTTP 409 Conflict for duplicate emails, HTTP 503 for database unavailability, and HTTP 401 for invalid credentials.
+- **API Route Normalization**: Added root path support for `/mood` alongside `/mood/log` to ensure seamless frontend client integration.
+
+---
+
 ## [1.0.0] — 2025-07-09
 
 ### Added

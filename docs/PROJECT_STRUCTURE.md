@@ -68,6 +68,7 @@ mindbridge-ai/
 │   │   │   ├── classifier_service.py  ← Model loading + MC Dropout inference wrapper
 │   │   │   ├── crisis_service.py      ← Keyword crisis detection (regex, CRISIS_RESPONSE)
 │   │   │   ├── memory_service.py      ← Redis conversation memory (MemoryService)
+│   │   │   ├── response_engine.py     ← Fully local, deterministic empathetic response engine
 │   │   │   └── auth_service.py        ← JWT + bcrypt helper functions
 │   │   │
 │   │   └── ws/
