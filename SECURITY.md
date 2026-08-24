@@ -45,7 +45,7 @@ We practice coordinated disclosure: we will credit you in the changelog and rele
 - The JWT `type` field (`access` / `refresh`) is validated on every request to prevent token-type confusion attacks.
 
 ### Secrets Management
-- `GEMINI_API_KEY` and `JWT_SECRET_KEY` are read from environment variables only.
+- `JWT_SECRET_KEY` is read from environment variables only; the app refuses to start in production with the local-dev default value.
 - No secrets are committed to the repository (`.env` is in `.gitignore`).
 - `.env.example` contains only placeholder values.
 
@@ -69,4 +69,3 @@ We practice coordinated disclosure: we will credit you in the changelog and rele
 
 The following are acknowledged and not treated as vulnerabilities for this project:
 - Rate limiting (not yet implemented — see [ROADMAP.md](ROADMAP.md))
-- `GEMINI_API_KEY` is a legacy, unused setting (the local response engine is the only production response generator); if set, it is still server-only and never exposed to the client

@@ -98,7 +98,7 @@ If crisis: persist user message, return `CRISIS_RESPONSE` (helpline numbers), st
 ### Step 6 — Load Conversation Memory
 - Fetch last 12 messages from Redis (`memory_service.get_history()`).
 - Fall back to PostgreSQL history when Redis unavailable.
-- This recent-history list is passed to the response engine for context awareness.
+- This recent-history list is returned to the client (as `memory_used`) and persisted for the session; the response engine itself generates each reply from the current message, classifier output, and retrieved corpus examples — it does not currently condition its text on prior turns.
 
 ### Step 7 — Generate (Local Response Engine)
 - Single call to `generate_local_response()` in `response_engine.py` — fully local, deterministic, no network call.
@@ -154,7 +154,7 @@ Input: 384-dim MiniLM embedding (frozen — not fine-tuned)
 
 **Categories**: `anxiety`, `depression`, `stress`, `sleep`, `loneliness`, `self_esteem`, `grief`, `anger`, `relationships`, `crisis`
 
-**Training**: Feed-forward, CrossEntropyLoss, standard Adam optimizer. Training script is in `backend/scripts/train_classifier.py` (preserved for future retraining). Several earlier training variants (dedup baseline, depression-augmented, expanded baseline, a full transformer fine-tune, and the original v1 backup) are retained in `backend/app/models/` as research artifacts; only `classifier_weights.pt` is loaded in production (`classifier_service.py: WEIGHTS_PATH`).
+**Training**: Feed-forward, CrossEntropyLoss, standard Adam optimizer. Training script is in `backend/scripts/train_classifier.py` (preserved for future retraining). Several earlier training variants (dedup baseline, depression-augmented, expanded baseline, a full transformer fine-tune, and the original v1 backup) exist in `backend/app/models/` as research artifacts from the model-selection process; only `classifier_weights.pt` is loaded in production (`classifier_service.py: WEIGHTS_PATH`).
 
 **Inference**: Monte Carlo Dropout — run 20 forward passes with dropout **active**, average the softmax outputs. This gives:
 - `confidence`: mean max probability across passes
@@ -216,17 +216,18 @@ All settings are in `app/config.py` via `pydantic-settings`. Values are read fro
 ```python
 class Settings(BaseSettings):
     DATABASE_URL: str = "postgresql+asyncpg://postgres:password@localhost:5432/mindbridge"
-    JWT_SECRET_KEY: str = "mindbridge-local-dev-secret-change-in-production"  # override in .env for prod
+    JWT_SECRET_KEY: str = "mindbridge-local-dev-secret-change-in-production"  # dev-only fallback
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 30
-    GEMINI_API_KEY: Optional[str] = None   # legacy/unused — the local response engine is primary
     REDIS_URL: str = "redis://localhost:6380"
     MEMORY_TTL_SECONDS: int = 86_400
     CORS_ORIGINS: str = "http://localhost:3000"
     CORPUS_PATH: str = "./corpus/mental_health_corpus.json"
     APP_ENV: str = "development"
 ```
+
+`Settings.__init__` raises `RuntimeError` at startup if `APP_ENV=production` and `JWT_SECRET_KEY` is still the dev-only fallback above — production deployments cannot silently sign tokens with a publicly known secret.
 
 ---
 
@@ -239,7 +240,7 @@ class Settings(BaseSettings):
 3. `classifier_service.initialize()` — load `classifier_weights.pt` (non-fatal if missing)
 4. `memory_service.initialize()` — connect to Redis (non-fatal if unavailable)
 
-The local response engine requires no initialization step — it is a pure, stateless module imported directly by `ai_service.py`. `_initialize_gemini()` still exists in `ai_service.py` but is dead code, never called during the lifespan above; it is retained only so external scripts that still import it don't break.
+The local response engine requires no initialization step — it is a pure, stateless module imported directly by `ai_service.py`. There is no external API client to configure and no API key to check at startup.
 
 Each step is wrapped in `try/except` — a failed component logs an error and the server continues. The `/health` endpoint reports the status of each subsystem.
 

@@ -30,9 +30,9 @@ The system activates a crisis protocol that:
 
 ## Setup
 
-### Do I need a Gemini API key to run locally?
+### Do I need an API key to run this locally?
 
-No. `GEMINI_API_KEY` is a legacy setting from an earlier architecture and is unused — the local response engine (`response_engine.py`) is the primary and only response generator in production, with zero external API calls. You can leave `GEMINI_API_KEY` unset entirely.
+No. There is no external LLM API in the pipeline at all. The response engine (`response_engine.py`) runs entirely locally — no API key, no network call, no third-party account required for AI responses.
 
 ### The server starts but corpus isn't loading — what's wrong?
 
@@ -80,4 +80,4 @@ The training script is in `backend/scripts/train_classifier.py`. Edit the corpus
 
 ### Can I swap in an external LLM instead of the local response engine?
 
-The response engine is called as a single function, `generate_local_response()`, from Step 7 of `ai_service.process_message()`. Swapping in an external LLM provider would mean replacing that call with your own API client. The old Gemini integration (`_initialize_gemini()`, `generate_content`) is retained as dead code for reference but is not called anywhere in the live pipeline.
+The response engine is called as a single function, `generate_local_response()`, from Step 7 of `ai_service.process_message()`. Swapping in an external LLM provider would mean replacing that call with your own API client — there is no existing external-API integration in the codebase to fall back on.

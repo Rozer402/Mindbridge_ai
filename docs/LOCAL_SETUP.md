@@ -4,7 +4,7 @@
 
 | File | Required? | Notes |
 |------|-----------|--------|
-| `backend/.env` | **Yes** (file exists) | DB + JWT must match your Postgres. `GEMINI_API_KEY` is legacy/unused — leave it blank. |
+| `backend/.env` | **Yes** (file exists) | DB + JWT must match your Postgres. No AI API key is needed. |
 | `frontend/.env.local` | **Yes** (already set) | Points to `http://localhost:8000` — no API keys on frontend. |
 
 ## Where to get each value
@@ -32,12 +32,6 @@ If you use local Postgres without Docker, set user/password/db to match your ins
   ```bash
   python -c "import secrets; print(secrets.token_urlsafe(32))"
   ```
-
----
-
-### `GEMINI_API_KEY` (legacy, unused)
-
-The local response engine (`response_engine.py`) is the sole, primary response generator in production — there is no external LLM call in the pipeline. `GEMINI_API_KEY` is left over from an earlier architecture and is safe to leave blank in `.env`.
 
 ---
 

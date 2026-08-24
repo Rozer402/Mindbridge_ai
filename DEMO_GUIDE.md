@@ -9,7 +9,7 @@ demo ends by showing the system's most important safeguard.
 ## Before You Start
 
 - Docker Desktop installed and running
-- Backend `.env` configured (`JWT_SECRET_KEY` set; `GEMINI_API_KEY` can be left blank — it's unused)
+- Backend `.env` configured (`JWT_SECRET_KEY` set — no AI API key is needed)
 - Frontend `.env.local` configured
 - Backend dependencies installed (`pip install -r requirements.txt`)
 - Frontend dependencies installed (`npm install`)

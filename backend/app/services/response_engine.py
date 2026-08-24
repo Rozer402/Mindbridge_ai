@@ -2,7 +2,7 @@
 LocalResponseEngine — Retrieval-Grounded Empathetic Response System
 ====================================================================
 Generates fully local, deterministic mental-health support responses
-without any external API calls (no Gemini, no LLM, no network required).
+without any external API calls — no LLM API, no network required.
 
 Architecture
 ------------

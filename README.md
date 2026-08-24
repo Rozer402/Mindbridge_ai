@@ -136,7 +136,7 @@ A lightweight 2-layer feed-forward network trained on frozen MiniLM embeddings:
 ### 5. Memory Engine
 Redis-backed rolling conversation window:
 - Stores last 20 messages per session (10 turns) with an atomic RPUSH+LTRIM pipeline
-- Injects last 12 messages (6 turns) into the response engine for context
+- Loads the last 12 messages (6 turns) alongside each response, returned to the client as conversation context; the response *text* itself is generated from the current message, classifier output, and retrieved examples (see [Local Response Engine](#4-local-response-engine))
 - 24-hour TTL, reset on every write — idle sessions auto-expire
 - Falls back to PostgreSQL when Redis is unavailable — chat never breaks
 
@@ -189,7 +189,7 @@ pip install -r requirements.txt
 
 # Configure environment
 cp .env.example .env
-# Edit .env → set JWT_SECRET_KEY (GEMINI_API_KEY is legacy/unused — safe to leave blank)
+# Edit .env → set JWT_SECRET_KEY (a strong random value in production)
 
 # Run database migrations
 alembic upgrade head
@@ -220,8 +220,7 @@ See [`backend/.env.example`](backend/.env.example) for the full reference.
 | Variable | Required | Default | Description |
 |---|---|---|---|
 | `DATABASE_URL` | ✅ | *(docker value)* | PostgreSQL async connection string |
-| `JWT_SECRET_KEY` | ✅ | — | Random 32+ character secret |
-| `GEMINI_API_KEY` | ❌ | — | **Legacy, unused.** The Gemini integration is dead code retained for reference only; it is never called in the production pipeline. Safe to leave unset. |
+| `JWT_SECRET_KEY` | ✅ | — | Random 32+ character secret. In production, the app refuses to start if this is left at its local-dev default. |
 | `REDIS_URL` | ✅ | `redis://localhost:6380` | Redis for conversation memory |
 | `CORPUS_PATH` | ✅ | `./corpus/mental_health_corpus.json` | Mental health corpus for embeddings |
 | `CORS_ORIGINS` | ✅ | `http://localhost:3000` | Comma-separated allowed origins |

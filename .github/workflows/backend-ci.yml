@@ -34,7 +34,6 @@ jobs:
         run: |
           echo "DATABASE_URL=postgresql+asyncpg://postgres:password@localhost:5432/mindbridge" >> .env
           echo "JWT_SECRET_KEY=ci-test-secret-key-not-for-production" >> .env
-          echo "GEMINI_API_KEY=ci-dummy-key" >> .env
           echo "REDIS_URL=redis://localhost:6379" >> .env
 
       - name: Run unit tests
