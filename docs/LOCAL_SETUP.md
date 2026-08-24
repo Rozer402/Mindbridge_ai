@@ -4,7 +4,7 @@
 
 | File | Required? | Notes |
 |------|-----------|--------|
-| `backend/.env` | **Yes** (file exists) | DB + JWT must match your Postgres. Gemini is optional for first run. |
+| `backend/.env` | **Yes** (file exists) | DB + JWT must match your Postgres. `GEMINI_API_KEY` is legacy/unused — leave it blank. |
 | `frontend/.env.local` | **Yes** (already set) | Points to `http://localhost:8000` — no API keys on frontend. |
 
 ## Where to get each value
@@ -35,13 +35,9 @@ If you use local Postgres without Docker, set user/password/db to match your ins
 
 ---
 
-### `GEMINI_API_KEY` (optional for local testing)
+### `GEMINI_API_KEY` (legacy, unused)
 
-- **Get it:** [Google AI Studio → API keys](https://aistudio.google.com/app/apikey)
-  1. Sign in with Google
-  2. Click **Create API key**
-  3. Paste into `backend/.env` → `GEMINI_API_KEY=...`
-- **Without key:** Backend still runs; chat uses a **fallback** message instead of real Gemini replies. Crisis detection and relevance filtering still work.
+The local response engine (`response_engine.py`) is the sole, primary response generator in production — there is no external LLM call in the pipeline. `GEMINI_API_KEY` is left over from an earlier architecture and is safe to leave blank in `.env`.
 
 ---
 

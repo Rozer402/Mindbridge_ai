@@ -8,7 +8,7 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mon
 
 export const metadata: Metadata = {
   title: "MindBridge AI — Mental Wellness Companion",
-  description: "AI mental health support powered by IEEE research — embeddings, few-shot prompting, and Gemini.",
+  description: "AI mental health support powered by IEEE research — local embeddings, semantic retrieval, and a fully offline response engine.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

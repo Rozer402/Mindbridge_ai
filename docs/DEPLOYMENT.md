@@ -11,15 +11,13 @@ This guide covers deploying MindBridge AI to a production server.
 - A Linux server (Ubuntu 22.04 LTS recommended)
 - Docker Engine 24+ and Docker Compose v2
 - A domain name with DNS configured (for HTTPS)
-- A Google Gemini API key
-
 ---
 
 ## 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-org/mindbridge-ai.git
-cd mindbridge-ai
+git clone https://github.com/Rozer402/Mindbridge_ai.git
+cd Mindbridge_ai
 ```
 
 ---
@@ -37,7 +35,6 @@ Edit `backend/.env` and set:
 ```env
 DATABASE_URL=postgresql+asyncpg://postgres:<STRONG_PASSWORD>@localhost:5435/mindbridge
 JWT_SECRET_KEY=<generate: python -c "import secrets; print(secrets.token_urlsafe(48))">
-GEMINI_API_KEY=<your-gemini-api-key>
 REDIS_URL=redis://localhost:6380
 CORS_ORIGINS=https://your-domain.com
 APP_ENV=production
@@ -236,5 +233,4 @@ Redis uses AOF persistence by default — the `mindbridge_redisdata` volume is p
 ## Notes
 
 - **Redis TTL**: Conversation memory expires after 24 hours of inactivity. This is by design. No manual cleanup is needed.
-- **Gemini quota**: The free Gemini tier has rate limits (RPM). If you hit 429 errors, the backend gracefully falls back to corpus examples. For production, use a paid tier.
 - **Classifier weights**: `backend/app/models/classifier_weights.pt` must be present. It is committed to the repository (103 KB). If it is absent, the system falls back to cosine-similarity-only retrieval — crisis keyword detection still works.

@@ -18,7 +18,7 @@ The system activates a crisis protocol that:
 1. Immediately returns a compassionate response acknowledging the user's distress
 2. Provides verified helpline numbers (India-specific + international via findahelpline.com)
 3. Persists the event in PostgreSQL (`crisis_flagged = true`) for audit purposes
-4. Clears further AI generation — no Gemini call is made for crisis messages
+4. Clears further AI generation — the local response engine is never invoked for crisis messages
 
 ### What data is stored?
 
@@ -32,7 +32,7 @@ The system activates a crisis protocol that:
 
 ### Do I need a Gemini API key to run locally?
 
-No. The system has a graceful fallback: if `GEMINI_API_KEY` is not set or if the Gemini API is unavailable, it returns the best-matching corpus example response instead. Crisis detection and relevance filtering still work fully without the key.
+No. `GEMINI_API_KEY` is a legacy setting from an earlier architecture and is unused — the local response engine (`response_engine.py`) is the primary and only response generator in production, with zero external API calls. You can leave `GEMINI_API_KEY` unset entirely.
 
 ### The server starts but corpus isn't loading — what's wrong?
 
@@ -46,17 +46,13 @@ No. It means `backend/app/models/classifier_weights.pt` is absent. The system fa
 
 The `docker-compose.yml` maps Redis to **port 6380** (not the default 6379) to avoid conflicts with any existing local Redis instance. Make sure your `REDIS_URL` is `redis://localhost:6380`.
 
-### Gemini returns 429 Too Many Requests
-
-You've hit the free tier rate limit. The backend handles this gracefully — it logs the error and returns a corpus fallback response. For production workloads, use a paid Gemini tier.
-
 ---
 
 ## AI Behavior
 
 ### Why doesn't the AI respond to off-topic questions?
 
-The relevance gate uses cosine similarity to the mental health corpus. Off-topic queries (coding, recipes, geography, etc.) score below the 0.25 threshold. The LLM still responds, but the system prompt instructs it to gently steer back to wellbeing topics rather than engaging with unrelated content.
+The relevance gate uses cosine similarity to the mental health corpus. Off-topic queries (coding, recipes, geography, etc.) score below the 0.25 threshold. The local response engine still replies, but uses neutral, conversational language and gently steers back toward wellbeing topics rather than engaging with unrelated content.
 
 ### Why do short messages like "yes" show `predicted_category: "ambiguous"`?
 
@@ -82,6 +78,6 @@ Yes. Edit `CRISIS_KEYWORDS` in `backend/app/services/crisis_service.py`. Add una
 
 The training script is in `backend/scripts/train_classifier.py`. Edit the corpus, run the script, and replace `backend/app/models/classifier_weights.pt` and `label_map.json` with the new outputs. Restart the server.
 
-### Can I use a different LLM instead of Gemini?
+### Can I swap in an external LLM instead of the local response engine?
 
-The Gemini integration is encapsulated in `_initialize_gemini()` and the `generate_content` call in `ai_service.py`. Replacing it with another provider requires modifying `Step 7` of the pipeline and adjusting the message format (OpenAI uses a different dict structure than Gemini's `{role, parts}` format).
+The response engine is called as a single function, `generate_local_response()`, from Step 7 of `ai_service.process_message()`. Swapping in an external LLM provider would mean replacing that call with your own API client. The old Gemini integration (`_initialize_gemini()`, `generate_content`) is retained as dead code for reference but is not called anywhere in the live pipeline.

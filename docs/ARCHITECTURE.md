@@ -44,12 +44,16 @@ This document describes the internal architecture of MindBridge AI in engineerin
 │  │   models/      ← User, ChatSession, Message, MoodLog  │  │
 │  │   migrations/  ← Alembic versioned schema              │  │
 │  └────────────────────────────────────────────────────────┘  │
-└─────────┬─────────────────────────────┬────────────────┬─────┘
-          │                             │                │
-          ▼                             ▼                ▼
-    PostgreSQL 16                    Redis 7        Google Gemini
-    (persistent store)        (conversation memory)  (LLM generation)
+└─────────┬─────────────────────────────┬──────────────────────┘
+          │                             │
+          ▼                             ▼
+    PostgreSQL 16                    Redis 7
+    (persistent store)        (conversation memory)
 ```
+
+Response generation (Step 7 below) is handled entirely by the local
+`response_engine.py` module inside the FastAPI process — there is no
+external LLM service in this diagram.
 
 ---
 
@@ -89,19 +93,18 @@ If crisis: persist user message, return `CRISIS_RESPONSE` (helpline numbers), st
 ### Step 5 — Few-shot Retrieval
 - If classifier is trusted and confidence ≥ 0.55: retrieve top-3 examples **from the predicted category only**.
 - Otherwise: retrieve top-3 from the full corpus by cosine similarity.
-- Crisis examples are **always excluded** from few-shot generation (to prevent literal "CRISIS" leaks on Gemini errors).
+- Crisis examples are **always excluded** from few-shot retrieval (so a crisis example can never leak into a non-crisis reply).
 
-### Step 6 — Build Prompt
-- Static system prompt + static seed examples (built once at module load).
-- Append dynamic few-shot examples from Step 5.
+### Step 6 — Load Conversation Memory
 - Fetch last 12 messages from Redis (`memory_service.get_history()`).
 - Fall back to PostgreSQL history when Redis unavailable.
-- Append current user message as the final turn.
+- This recent-history list is passed to the response engine for context awareness.
 
-### Step 7 — Generate
-- Single `_gemini_model.generate_content(full_messages)` call.
-- Cached `GenerativeModel` object (initialized once at startup — not re-instantiated per request).
-- On error: use safest available corpus example response (crisis examples filtered out).
+### Step 7 — Generate (Local Response Engine)
+- Single call to `generate_local_response()` in `response_engine.py` — fully local, deterministic, no network call.
+- Composes the reply from four parts: acknowledgement → theme reflection (grounded in the top retrieved corpus example) → practical guidance → follow-up question.
+- Category-aware templates are rotated deterministically from a hash of the message text, so replies vary without needing any external model.
+- Low classifier confidence → the engine falls back to neutral language with no category assertion.
 
 ### Step 8 — Persist
 - Atomic `memory_service.append_turn()` — writes user + AI message in one Redis pipeline.
@@ -151,7 +154,7 @@ Input: 384-dim MiniLM embedding (frozen — not fine-tuned)
 
 **Categories**: `anxiety`, `depression`, `stress`, `sleep`, `loneliness`, `self_esteem`, `grief`, `anger`, `relationships`, `crisis`
 
-**Training**: Feed-forward, CrossEntropyLoss, standard Adam optimizer. Training script is in `backend/scripts/train_classifier.py` (preserved for future retraining).
+**Training**: Feed-forward, CrossEntropyLoss, standard Adam optimizer. Training script is in `backend/scripts/train_classifier.py` (preserved for future retraining). Several earlier training variants (dedup baseline, depression-augmented, expanded baseline, a full transformer fine-tune, and the original v1 backup) are retained in `backend/app/models/` as research artifacts; only `classifier_weights.pt` is loaded in production (`classifier_service.py: WEIGHTS_PATH`).
 
 **Inference**: Monte Carlo Dropout — run 20 forward passes with dropout **active**, average the softmax outputs. This gives:
 - `confidence`: mean max probability across passes
@@ -212,12 +215,12 @@ All settings are in `app/config.py` via `pydantic-settings`. Values are read fro
 
 ```python
 class Settings(BaseSettings):
-    DATABASE_URL: str             # required
-    JWT_SECRET_KEY: str           # required (no default)
+    DATABASE_URL: str = "postgresql+asyncpg://postgres:password@localhost:5432/mindbridge"
+    JWT_SECRET_KEY: str = "mindbridge-local-dev-secret-change-in-production"  # override in .env for prod
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 30
-    GEMINI_API_KEY: str           # required (no default)
+    GEMINI_API_KEY: Optional[str] = None   # legacy/unused — the local response engine is primary
     REDIS_URL: str = "redis://localhost:6380"
     MEMORY_TTL_SECONDS: int = 86_400
     CORS_ORIGINS: str = "http://localhost:3000"
@@ -234,7 +237,24 @@ class Settings(BaseSettings):
 1. `embedder.initialize()` — load `all-MiniLM-L6-v2` from disk/HuggingFace cache
 2. `embedder.load_corpus()` — parse JSON, pre-compute all embeddings (startup cost)
 3. `classifier_service.initialize()` — load `classifier_weights.pt` (non-fatal if missing)
-4. `_initialize_gemini()` — configure Gemini API, cache `GenerativeModel` (non-fatal if no key)
-5. `memory_service.initialize()` — connect to Redis (non-fatal if unavailable)
+4. `memory_service.initialize()` — connect to Redis (non-fatal if unavailable)
+
+The local response engine requires no initialization step — it is a pure, stateless module imported directly by `ai_service.py`. `_initialize_gemini()` still exists in `ai_service.py` but is dead code, never called during the lifespan above; it is retained only so external scripts that still import it don't break.
 
 Each step is wrapped in `try/except` — a failed component logs an error and the server continues. The `/health` endpoint reports the status of each subsystem.
+
+---
+
+## Design Decisions
+
+### Why a local, template-driven response engine instead of an external LLM API?
+
+- **No external API dependency** — the app runs fully offline, with no third-party service in the request path.
+- **No API key management** — nothing to provision, rotate, or leak.
+- **Predictable latency** — response time is bounded by local CPU inference, not by a third-party service's queueing or rate limits.
+- **Deterministic behavior** — given the same message, classifier state, and retrieved examples, output is reproducible, which makes debugging and grading far easier than a stochastic external model.
+- **Easier reproducibility for academic demonstration** — anyone can clone the repo and run the full pipeline offline, with no billing account or waitlisted API access required.
+
+### Why not a local LLM (e.g. Qwen2.5-0.5B)?
+
+A local open-weight generator was evaluated as an alternative to both the external API and the fully templated engine. On the actual development hardware (4-core CPU, no CUDA GPU), per-message CPU inference latency for even a small (0.5B–1.5B parameter) model was not suitable for real-time chat interaction. The retrieval-grounded template engine was selected instead, since it gives comparable response quality for this domain at a fraction of the latency and with fully deterministic output.

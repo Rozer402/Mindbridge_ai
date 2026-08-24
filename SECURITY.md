@@ -69,4 +69,4 @@ We practice coordinated disclosure: we will credit you in the changelog and rele
 
 The following are acknowledged and not treated as vulnerabilities for this project:
 - Rate limiting (not yet implemented — see [ROADMAP.md](ROADMAP.md))
-- Gemini API key theft via server-side SSRF (mitigated by the key being server-only)
+- `GEMINI_API_KEY` is a legacy, unused setting (the local response engine is the only production response generator); if set, it is still server-only and never exposed to the client
